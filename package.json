@@ -84,7 +84,9 @@
         "typescript": "^5.7.3"
     },
     "publishConfig": {
-        "@skillnter:registry": "https://npm.pkg.github.com/"
+        "@skillnter:registry": "https://npm.pkg.github.com/",
+        "access": "public",
+        "provenance": true
     },
     "files": [
         "dist/**/*.js",
