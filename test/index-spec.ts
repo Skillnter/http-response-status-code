@@ -203,5 +203,10 @@ describe("status_code", function () {
             expect((STATUS_CODES as Record<string, any>)[name]).toBeDefined();
         }
     });
+    it("Should expose getStatusClass and isError from the package root", function () {
+        assert.equal(STATUS_CODES.getStatusClass(STATUS_CODES.NOT_FOUND), "ClientError");
+        assert.equal(STATUS_CODES.getStatusClass(999), undefined);
+        assert.equal(STATUS_CODES.isError(STATUS_CODES.INTERNAL_SERVER_ERROR), true);
+        assert.equal(STATUS_CODES.isError(STATUS_CODES.OK), false);
+    });
 });
-

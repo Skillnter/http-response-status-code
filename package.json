@@ -1,6 +1,6 @@
 {
     "name": "http-response-status-code",
-    "version": "1.10.0",
+    "version": "1.11.0",
     "description": "Zero-dependency HTTP status code utility with names, reason phrases, validators, and modern Fetch / Web Standard response helpers for TypeScript & JavaScript.",
     "main": "dist/index.js",
     "module": "dist/esm/index.js",

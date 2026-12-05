@@ -1,4 +1,9 @@
-import { IClassLimits, IClassType, ILimits } from "./class-limit.interface";
+import {
+    IClassLimits,
+    IClassType,
+    ILimits,
+    HttpStatusClass,
+} from "./class-limit.interface";
 import {
     IHttpStatusMappings,
     IHttpStatusCodes,
@@ -18,5 +23,6 @@ export {
     ICodeList,
     IClassType,
     IResponseInit,
+    HttpStatusClass,
 };
 

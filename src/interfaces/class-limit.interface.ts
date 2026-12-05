@@ -28,3 +28,14 @@ export interface ILimits {
 export interface IClassType {
     [key: string]: string;
 }
+
+/**
+ * The class (category) of an HTTP status code, as returned by `getStatusClass`.
+ * @typedef {"Informational" | "Success" | "Redirectional" | "ClientError" | "ServerError"} HttpStatusClass
+ */
+export type HttpStatusClass =
+    | "Informational"
+    | "Success"
+    | "Redirectional"
+    | "ClientError"
+    | "ServerError";

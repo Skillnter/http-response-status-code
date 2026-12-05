@@ -64,15 +64,22 @@ Every standard status code is exported as an uppercase named constant:
 - `isRedirectional(code: number): boolean` (300–399)
 - `isClientError(code: number): boolean` (400–499)
 - `isServerError(code: number): boolean` (500–599)
-- `isValidStatusCode(code: number): boolean`
+- `isValidStatusCode(code: number): code is CODES` (type guard, never throws)
+- `isError(code: number): boolean` (400–599, never throws)
+
+The class validators above (except `isValidStatusCode` and `isError`) throw for unknown codes in 1.x; from 2.0.0 they return `false` instead.
 
 ### Metadata Lookups
 - `getStatusCode(name: string): number` (e.g. `"NOT_FOUND"` -> 404)
 - `getStatusName(code: number): string` (e.g. 404 -> `"NOT_FOUND"`)
 - `getStatusDescription(code: number): string` (e.g. 404 -> `"Not Found"`)
+- `getStatusClass(code: number): HttpStatusClass | undefined` (e.g. 404 -> `"ClientError"`, 299 -> `"Success"`, 999 -> `undefined`; never throws)
+
+The three `getStatus*` name/code/description lookups throw for unknown input in 1.x; from 2.0.0 they return `undefined` instead.
 
 ## Guidelines for AI Coding Agents
 1. Use named constants (e.g. `BAD_REQUEST`, `NOT_FOUND`) instead of magic numbers.
 2. When creating Web Standard responses, use `toResponseInit(STATUS_CODE, { headers })`.
-3. Use `isClientError(status)` or `isServerError(status)` to branch error handling logic cleanly.
+3. Use `isClientError(status)` or `isServerError(status)` to branch error handling logic cleanly, or `isError(status)` for any 4xx/5xx.
+4. For codes that may be unknown (e.g., from an upstream service), prefer the non-throwing `getStatusClass` and `isError`.
 
