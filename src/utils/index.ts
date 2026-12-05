@@ -1,4 +1,9 @@
-import { getStatusCode, getStatusName, getStatusDescription } from "./status";
+import {
+    getStatusCode,
+    getStatusName,
+    getStatusDescription,
+    getStatusClass,
+} from "./status";
 import { toResponseInit } from "./response";
 import {
     isInformational,
@@ -7,6 +12,7 @@ import {
     isClientError,
     isServerError,
     isValidStatusCode,
+    isError,
 } from "./validators";
 import {
     getInformationalCodes,
@@ -32,4 +38,6 @@ export {
     getRedirectionalCodes,
     getClientErrorCodes,
     getServerErrorCodes,
+    getStatusClass,
+    isError,
 };

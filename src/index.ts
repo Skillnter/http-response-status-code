@@ -15,8 +15,10 @@ import {
     getClientErrorCodes,
     getServerErrorCodes,
     isValidStatusCode,
+    getStatusClass,
+    isError,
 } from "./utils";
-import { IResponseInit } from "./interfaces";
+import { IResponseInit, HttpStatusClass } from "./interfaces";
 
 export {
     CODES,
@@ -35,7 +37,10 @@ export {
     getClientErrorCodes,
     getServerErrorCodes,
     isValidStatusCode,
+    getStatusClass,
+    isError,
     IResponseInit,
+    HttpStatusClass,
 };
 
 /**

@@ -1,5 +1,6 @@
 var assert = require("assert");
 import * as STATUS_CODES from "../../../src/utils";
+import { CODES } from "../../../src/constants";
 describe("*** Validators ***", function () {
     describe("** isInformational **", function () {
         it("Should return true for 1xx code", function () {
@@ -84,6 +85,36 @@ describe("*** Validators ***", function () {
         it("Should return false for non (1xx, 2xx, 3xx, 4xx, 5xx) code", function () {
             var result = STATUS_CODES.isValidStatusCode(99);
             assert.equal(result, false);
+        });
+    });
+    describe("** isError **", function () {
+        it("Should return true for 4xx and 5xx codes", function () {
+            assert.equal(STATUS_CODES.isError(400), true);
+            assert.equal(STATUS_CODES.isError(404), true);
+            assert.equal(STATUS_CODES.isError(500), true);
+            assert.equal(STATUS_CODES.isError(599), true);
+        });
+        it("Should return false for 1xx, 2xx and 3xx codes", function () {
+            assert.equal(STATUS_CODES.isError(100), false);
+            assert.equal(STATUS_CODES.isError(200), false);
+            assert.equal(STATUS_CODES.isError(304), false);
+        });
+        it("Should return false instead of throwing for unknown codes", function () {
+            for (const code of [0, 99, 600, 999, 404.5, NaN]) {
+                assert.equal(STATUS_CODES.isError(code), false);
+            }
+            assert.equal(STATUS_CODES.isError("404" as any), false);
+        });
+    });
+    describe("** isValidStatusCode type guard **", function () {
+        it("Should narrow the code to a known status code", function () {
+            const code: number = 404;
+            if (STATUS_CODES.isValidStatusCode(code)) {
+                const known: CODES = code;
+                assert.equal(known, CODES.HTTP_CODE_404);
+            } else {
+                assert.fail("404 should be a valid status code");
+            }
         });
     });
 });

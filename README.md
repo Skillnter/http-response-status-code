@@ -39,7 +39,7 @@ All HTTP Status Codes from [Wikipedia - List of HTTP status codes](https://en.wi
 - **100% Test Coverage**: Thoroughly tested across all status codes, mappings, and boundary cases.
 - **Tree-Shakeable**: Import only what you use with zero extra bloat in your bundle.
 - **TypeScript First**: Full, accurate TypeScript definitions and autocomplete out of the box.
-- **Comprehensive Toolset**: Retrieve codes, names, reason phrases, category validators (`isSuccess`, `isClientError`, etc.), and categorized code lists.
+- **Comprehensive Toolset**: Retrieve codes, names, reason phrases, category validators (`isSuccess`, `isClientError`, `isError`, etc.), status classes (`getStatusClass`), and categorized code lists.
 
 ## Table of Content
 
@@ -64,6 +64,9 @@ All HTTP Status Codes from [Wikipedia - List of HTTP status codes](https://en.wi
   - [13. List Server Side Error Codes](#13-list-server-side-error-codes)
   - [14. Valid Code Check](#14-valid-code-check)
   - [15. Web Standard Response Object Helper](#15-web-standard-response-object-helper)
+  - [16. Get Status Class](#16-get-status-class)
+  - [17. Error Code Check](#17-error-code-check)
+- [Upcoming in 2.0.0](#upcoming-in-200)
 - [Status Codes](#status-codes)
 - [People](#people)
 - [Donations](#donations)
@@ -186,6 +189,7 @@ Returns the HTTP status code from status code name.
 
 - `code` (`number`): The code number of the status if code exists.
 - `Error`: An error object if something goes wrong, containing details about the issue.
+  In 2.0.0 this will return `undefined` instead of throwing ([see below](#upcoming-in-200)).
 
 ### Example ([Stackblitz][getStatusCode])
 
@@ -206,6 +210,7 @@ Returns the HTTP status code name from status code (e.g., `418`).
 
 - `name` (`String`): The name of the status code if name exists.
 - `Error`: An error object if something goes wrong, containing details about the issue.
+  In 2.0.0 this will return `undefined` instead of throwing ([see below](#upcoming-in-200)).
 
 ### Example ([Stackblitz][getStatusName])
 
@@ -226,6 +231,7 @@ Returns the status description from HTTP status code (e.g., `418`).
 
 - `name` (`String`): The description of the status code if code exists.
 - `Error`: An error object if something goes wrong, containing details about the issue.
+  In 2.0.0 this will return `undefined` instead of throwing ([see below](#upcoming-in-200)).
 
 ### Example ([Stackblitz][getStatusDescription])
 
@@ -246,6 +252,7 @@ Determines whether the specified status code represents an informational status.
 
 - `isInformational` (`boolean`): Returns `true` if the status code represents a informational status code (1xx), otherwise returns `false`.
 - `Error`: An error object if something goes wrong, containing details about the issue.
+  In 2.0.0 this will return `false` instead of throwing for unknown codes ([see below](#upcoming-in-200)).
 
 ### Example ([Stackblitz][isInformational])
 
@@ -282,6 +289,7 @@ Determines whether the specified status code represents a success status.
 
 - `isSuccess` (`boolean`): Returns `true` if the status code represents a success status code (2xx), otherwise returns `false`.
 - `Error`: An error object if something goes wrong, containing details about the issue.
+  In 2.0.0 this will return `false` instead of throwing for unknown codes ([see below](#upcoming-in-200)).
 
 ### Example ([Stackblitz][isSuccess])
 
@@ -318,6 +326,7 @@ Determines whether the specified status code represents a redirection status.
 
 - `isRedirectional` (`boolean`): Returns `true` if the status code represents a redirection status code (3xx), otherwise returns `false`.
 - `Error`: An error object if something goes wrong, containing details about the issue.
+  In 2.0.0 this will return `false` instead of throwing for unknown codes ([see below](#upcoming-in-200)).
 
 ### Example ([Stackblitz][isRedirectional])
 
@@ -354,6 +363,7 @@ Determines whether the specified status code represents a client side error stat
 
 - `isClientError` (`boolean`): Returns `true` if the status code represents a client side error code (4xx), otherwise returns `false`.
 - `Error`: An error object if something goes wrong, containing details about the issue.
+  In 2.0.0 this will return `false` instead of throwing for unknown codes ([see below](#upcoming-in-200)).
 
 ### Example ([Stackblitz][isClientError])
 
@@ -390,6 +400,7 @@ Determines whether the specified status code represents a server side error stat
 
 - `isServerError` (`boolean`): Returns `true` if the status code represents a server side error code (5xx), otherwise returns `false`.
 - `Error`: An error object if something goes wrong, containing details about the issue.
+  In 2.0.0 this will return `false` instead of throwing for unknown codes ([see below](#upcoming-in-200)).
 
 ### Example ([Stackblitz][isServerError])
 
@@ -424,8 +435,8 @@ Validates whether the provided status code is recognized as valid.
 
 #### Returns
 
-- `isValidStatusCode` (`boolean`): Returns `true` if the status code represents a valid status code (1xx, 2xx, ..., 5xx), otherwise returns `false`.
-- `Error`: An error object if something goes wrong, containing details about the issue.
+- `isValidStatusCode` (`boolean`): Returns `true` if the status code represents a valid status code (1xx, 2xx, ..., 5xx), otherwise returns `false`. Never throws.
+  In TypeScript it is a type guard: inside `if (isValidStatusCode(code))`, `code` is narrowed to a known status code.
 
 ### Example ([Stackblitz][isValidStatusCode])
 
@@ -458,6 +469,65 @@ console.log(STATUS_CODES.toResponseInit(STATUS_CODES.OK));
 
 console.log(STATUS_CODES.toResponseInit(STATUS_CODES.NOT_FOUND, { headers: { "Content-Type": "application/json" } }));
 // { headers: { "Content-Type": "application/json" }, status: 404, statusText: "Not Found" }
+```
+
+### 16. Get Status Class
+
+Returns the class (category) of an HTTP status code. Codes are classified by range ([RFC 9110 §15](https://www.rfc-editor.org/rfc/rfc9110#section-15)), so a code that is not registered but falls inside a class (e.g., `299`) is still classified. Never throws.
+
+#### Parameters
+
+- `code` (`number`): The code number of the status (e.g., `404`).
+
+#### Returns
+
+- `statusClass` (`HttpStatusClass | undefined`): `"Informational"`, `"Success"`, `"Redirectional"`, `"ClientError"` or `"ServerError"`, or `undefined` if the code is not an integer between 100 and 599.
+
+### Example
+
+```javascript
+var STATUS_CODES = require('http-response-status-code');
+console.log(STATUS_CODES.getStatusClass(404)); // "ClientError"
+console.log(STATUS_CODES.getStatusClass(299)); // "Success"
+console.log(STATUS_CODES.getStatusClass(999)); // undefined
+```
+
+### 17. Error Code Check
+
+Determines whether the specified status code represents an error (4xx or 5xx). Never throws.
+
+#### Parameters
+
+- `code` (`number`): The code number of the status (e.g., `404`).
+
+#### Returns
+
+- `isError` (`boolean`): Returns `true` if the status code is a client (4xx) or server (5xx) error, otherwise returns `false`, including for unknown codes.
+
+### Example
+
+```javascript
+var STATUS_CODES = require('http-response-status-code');
+console.log(STATUS_CODES.isError(404)); // True
+console.log(STATUS_CODES.isError(503)); // True
+console.log(STATUS_CODES.isError(200)); // False
+console.log(STATUS_CODES.isError(999)); // False
+```
+
+## Upcoming in 2.0.0
+
+This library is moving to a **non-throwing API**: asking a question about a status code should give you an answer, not an exception.
+
+| Function | Today (1.x) | From 2.0.0 |
+|---|---|---|
+| `isInformational`, `isSuccess`, `isRedirectional`, `isClientError`, `isServerError` | Throws for unknown codes | Returns `false` for anything outside the class, and classifies by range (e.g., `isSuccess(299)` is `true`) |
+| `getStatusCode`, `getStatusName`, `getStatusDescription` | Throws for unknown input | Returns `undefined` |
+| `toResponseInit` | Throws for unknown codes | Unchanged: an invalid status cannot build a valid `Response` |
+
+`getStatusClass`, `isError` and `isValidStatusCode` already follow this model and never throw, so you can adopt them today. To prepare, use `??` for defaults instead of `try`/`catch`:
+
+```javascript
+const name = getStatusName(code) ?? "UNKNOWN"; // 2.0.0
 ```
 
 ## Status Codes
