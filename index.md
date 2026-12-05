@@ -1,27 +1,53 @@
-# http-response-status-code 
+# HTTP Response Status Code
 
 All HTTP Status Codes from [Wikipedia - List of HTTP status codes](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes)
-
+<!-- Package, Size & License -->
+[![npm version](https://img.shields.io/npm/v/http-response-status-code?color=brightgreen)](https://www.npmjs.com/package/http-response-status-code)
+![npm](https://img.shields.io/npm/dy/http-response-status-code)
+[![Bundle Size](https://img.shields.io/bundlejs/size/http-response-status-code)](https://bundlejs.com/?q=http-response-status-code)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](https://www.npmjs.com/package/http-response-status-code)
+[![GitHub license](https://img.shields.io/github/license/skillnter/http-response-status-code?color=brightgreen)](LICENSE)<!-- Package, Size & License --><!-- CI, Quality & Security -->
 ![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/skillnter/http-response-status-code/main.yml)
-[![npm version](https://img.shields.io/npm/v/http-response-status-code?color=brightgreen)](https://www.npmjs.com/package/http-response-status-code) [![GitHub license](https://img.shields.io/github/license/Skillnter/http-response-status-code?color=brightgreen)]()
-[![GitHub Issues](https://img.shields.io/github/issues/Skillnter/http-response-status-code)]()
-[![Codacy Badge](https://app.codacy.com/project/badge/Coverage/7d55170d359c475e9e586fd00e00841e)](https://www.codacy.com/gh/Skillnter/http-response-status-code/dashboard?utm_source=github.com&utm_medium=referral&utm_content=Skillnter/http-response-status-code&utm_campaign=Badge_Coverage)
+[![Codacy Badge](https://app.codacy.com/project/badge/Coverage/7d55170d359c475e9e586fd00e00841e)](https://app.codacy.com/gh/Skillnter/http-response-status-code/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_coverage)
 [![Codacy Badge](https://app.codacy.com/project/badge/Grade/7d55170d359c475e9e586fd00e00841e)](https://app.codacy.com/gh/Skillnter/http-response-status-code/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
-![GitHub language count](https://img.shields.io/github/languages/count/skillnter/http-response-status-code?color=brightgreen) ![npms.io (final)](https://img.shields.io/npms-io/quality-score/http-response-status-code?color=brightgreen)
-![npms.io (final)](https://img.shields.io/npms-io/maintenance-score/http-response-status-code?color=brightgreen)
-![GitHub code size in bytes](https://img.shields.io/github/languages/code-size/skillnter/http-response-status-code?color=brightgreen)
-![npm](https://img.shields.io/npm/dt/http-response-status-code)
+[![Socket Badge](https://socket.dev/api/badge/npm/package/http-response-status-code/)](https://socket.dev/npm/package/http-response-status-code/overview/)
+[![Known Vulnerabilities](https://snyk.io/test/npm/http-response-status-code/badge.svg)](https://snyk.io/test/npm/http-response-status-code)
+[![GitHub Issues](https://img.shields.io/github/issues/Skillnter/http-response-status-code)](https://github.com/Skillnter/http-response-status-code/issues)<!-- CI, Quality & Security -->
+---
+<!-- Runtimes & Compatibility -->
+![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
+![Bun](https://img.shields.io/badge/Bun-000000?logo=bun&logoColor=white)
+![Deno](https://img.shields.io/badge/Deno-000000?logo=deno&logoColor=white)
+![Cloudflare Workers](https://img.shields.io/badge/Cloudflare%20Workers-F38020?logo=cloudflareworkers&logoColor=white)
+![Vercel Edge](https://img.shields.io/badge/Vercel%20Edge-000000?logo=vercel&logoColor=white)
+![Web Standards](https://img.shields.io/badge/Web%20Standards-Fetch%20API-0284c7)
+![Node Agnostic](https://img.shields.io/badge/Runtime-Node--Agnostic-22c55e)<!-- Runtimes & Compatibility --><!-- Specs, Types & Docs -->
+![NPM Type Definitions](https://img.shields.io/npm/types/http-response-status-code)
+![Module](https://img.shields.io/badge/Module-ESM%20%2B%20CJS-blue)
+![RFC 9110](https://img.shields.io/badge/RFC%209110-HTTP%20Semantics-6366f1)<!-- Specs, Types & Docs --><!-- Sponsorship & Funding -->
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-121013?logo=github&logoColor=white)](https://skillnter.github.io/http-response-status-code/)
 [![Github Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-30363D?&logo=GitHub-Sponsors&logoColor=EA4AAA)](https://github.com/sponsors/Skillnter)
 [![Open Collective](https://img.shields.io/badge/Open%20Collective-3385FF?logo=open-collective&logoColor=white)](https://opencollective.com/http-response-status-code)
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/skillnter)
 [![Patreon](https://img.shields.io/badge/Patreon-F96854?logo=patreon&logoColor=white)](https://www.patreon.com/skillnter)
-[![PayPal](https://img.shields.io/badge/PayPal-003087?logo=paypal&logoColor=fff)](https://www.paypal.me/skillnte)
+[![PayPal](https://img.shields.io/badge/PayPal-003087?logo=paypal&logoColor=fff)](https://www.paypal.me/skillnte)<!-- Specs, Types & Docs -->
 
+## Features
+
+- **Zero Dependencies**: Pure, lightweight utility with 0 external runtime dependencies.
+- **Web Standard & Fetch API Ready**: Native `toResponseInit` helper compatible with standard `ResponseInit` (Next.js, Remix, Cloudflare Workers, Hono, Bun, Deno).
+- **100% Test Coverage**: Thoroughly tested across all status codes, mappings, and boundary cases.
+- **Tree-Shakeable**: Import only what you use with zero extra bloat in your bundle.
+- **TypeScript First**: Full, accurate TypeScript definitions and autocomplete out of the box.
+- **Comprehensive Toolset**: Retrieve codes, names, reason phrases, category validators (`isSuccess`, `isClientError`, `isError`, etc.), status classes (`getStatusClass`), and categorized code lists.
 
 ## Table of Content
 
+- [Features](#features)
 - [Installation](#installation)
 - [Usage](#usage-example)
+- [Framework Integration](#framework-integration)
+- [AI Agent Integration](#ai-agent-integration)
 - [Toolset Overview](#toolset-overview)
   - [1. Get Status Code](#1-get-status-code)
   - [2. Get Status Name](#2-get-status-name)
@@ -37,6 +63,10 @@ All HTTP Status Codes from [Wikipedia - List of HTTP status codes](https://en.wi
   - [12. Server Error Code Check](#12-server-error-code-check)
   - [13. List Server Side Error Codes](#13-list-server-side-error-codes)
   - [14. Valid Code Check](#14-valid-code-check)
+  - [15. Web Standard Response Object Helper](#15-web-standard-response-object-helper)
+  - [16. Get Status Class](#16-get-status-class)
+  - [17. Error Code Check](#17-error-code-check)
+- [Upcoming in 2.0.0](#upcoming-in-200)
 - [Status Codes](#status-codes)
 - [People](#people)
 - [Donations](#donations)
@@ -54,9 +84,17 @@ npm install http-response-status-code
 var STATUS_CODES = require('http-response-status-code');
 // OR
 import * as STATUS_CODES from 'http-response-status-code';
+// OR
+import { OK, getStatusName, CODES } from 'http-response-status-code';
 
 console.log(STATUS_CODES.getStatusName(STATUS_CODES.OK));
 // OK
+
+console.log(getStatusName(OK));
+// OK
+
+console.log(OK);
+// 200
 
 console.log(STATUS_CODES.getStatusDescription(STATUS_CODES.INTERNAL_SERVER_ERROR));
 // Internal Server Error
@@ -79,7 +117,63 @@ res.status(STATUS_CODES.CODES.HTTP_CODE_400).send(STATUS_CODES.getStatusDescript
 res.status(STATUS_CODES.getStatusCode("NOT_FOUND")).sendFile('/absolute/path/to/404.png');
 // OR
 res.status(STATUS_CODES.CODES.HTTP_CODE_404).sendFile('/absolute/path/to/404.png');
+
+console.log(STATUS_CODES.toResponseInit(STATUS_CODES.OK));
+// { status: 200, statusText: "OK" }
+
+// In Fetch API / Web Standard environments (e.g., Cloudflare Workers, Next.js, Hono, Node 18+)
+new Response("Hello World", STATUS_CODES.toResponseInit(STATUS_CODES.OK));
 ```
+
+## Framework Integration
+
+Easily integrate `http-response-status-code` across modern web runtimes and backend frameworks:
+
+### Next.js (App Router Route Handlers)
+
+```typescript
+import { OK, NOT_FOUND, toResponseInit } from "http-response-status-code";
+
+export async function GET() {
+    return Response.json({ message: "Hello World" }, toResponseInit(OK));
+}
+```
+
+### Hono / Cloudflare Workers
+
+```typescript
+import { Hono } from "hono";
+import { OK, toResponseInit } from "http-response-status-code";
+
+const app = new Hono();
+
+app.get("/", (c) => {
+    return c.newResponse("All good", toResponseInit(OK));
+});
+```
+
+### Express / Fastify
+
+```javascript
+const { BAD_REQUEST, getStatusDescription } = require("http-response-status-code");
+
+app.get("/api", (req, res) => {
+    res.status(BAD_REQUEST).send(getStatusDescription(BAD_REQUEST));
+});
+```
+
+## AI Agent Integration
+
+When building with AI coding assistants (Claude Code, Cursor, GitHub Copilot, Antigravity, Devin), add this instruction to your project's `.cursorrules`, `.github/copilot-instructions.md`, or system prompt:
+
+```markdown
+### HTTP Status Code Rule
+- Always import named status code constants from `http-response-status-code` instead of hardcoding numeric literals (e.g., `import { OK, NOT_FOUND, BAD_REQUEST } from "http-response-status-code"`).
+- For Fetch API, Next.js App Router, Hono, or Cloudflare Workers responses, use `toResponseInit(STATUS_CODE, { headers })`.
+- Use category validators (`isClientError(code)`, `isServerError(code)`) rather than manual numeric range checks.
+```
+
+Machine-readable instructions are also available in [llms.txt](llms.txt).
 
 ## Toolset Overview
 
@@ -89,12 +183,13 @@ Returns the HTTP status code from status code name.
 
 #### Parameters
 
-- `name` (`String`): The name of the status code.
+- `name` (`String`): The name of the status code (e.g., `"IM_A_TEAPOT"`).
 
 #### Returns
 
-- `code` (`number`): The code number of the status if successful.
+- `code` (`number`): The code number of the status if code exists.
 - `Error`: An error object if something goes wrong, containing details about the issue.
+  In 2.0.0 this will return `undefined` instead of throwing ([see below](#upcoming-in-200)).
 
 ### Example ([Stackblitz][getStatusCode])
 
@@ -105,16 +200,17 @@ console.log(STATUS_CODES.getStatusCode("IM_A_TEAPOT")); // 418
 
 ### 2. Get Status Name
 
-Returns the HTTP status code name from status code.
+Returns the HTTP status code name from status code (e.g., `418`).
 
 #### Parameters
 
-- `code` (`number`): The code number of the status.
+- `code` (`number`): The code number of the status (e.g., `418`).
 
 #### Returns
 
-- `name` (`String`): The name of the status code if successful.
+- `name` (`String`): The name of the status code if name exists.
 - `Error`: An error object if something goes wrong, containing details about the issue.
+  In 2.0.0 this will return `undefined` instead of throwing ([see below](#upcoming-in-200)).
 
 ### Example ([Stackblitz][getStatusName])
 
@@ -125,16 +221,17 @@ console.log(STATUS_CODES.getStatusName(418)); // "IM_A_TEAPOT"
 
 ### 3. Get Status Description
 
-Returns the status description from HTTP status code.
+Returns the status description from HTTP status code (e.g., `418`).
 
 #### Parameters
 
-- `code` (`number`): The code number of the status.
+- `code` (`number`): The code number of the status (e.g., `418`).
 
 #### Returns
 
-- `name` (`String`): The description of the status code if successful.
+- `name` (`String`): The description of the status code if code exists.
 - `Error`: An error object if something goes wrong, containing details about the issue.
+  In 2.0.0 this will return `undefined` instead of throwing ([see below](#upcoming-in-200)).
 
 ### Example ([Stackblitz][getStatusDescription])
 
@@ -149,12 +246,13 @@ Determines whether the specified status code represents an informational status.
 
 #### Parameters
 
-- `code` (`number`): The code number of the status.
+- `code` (`number`): The code number of the status (e.g., `100`).
 
 #### Returns
 
-- `result` (`boolean`): True if the status code is informational, false otherwise.
+- `isInformational` (`boolean`): Returns `true` if the status code represents a informational status code (1xx), otherwise returns `false`.
 - `Error`: An error object if something goes wrong, containing details about the issue.
+  In 2.0.0 this will return `false` instead of throwing for unknown codes ([see below](#upcoming-in-200)).
 
 ### Example ([Stackblitz][isInformational])
 
@@ -166,7 +264,7 @@ console.log(STATUS_CODES.isInformational(200)); // False
 
 ### 5. List Informational Codes
 
-Returns all the informational HTTP status codes.
+Provides a list of all the informational HTTP status codes.
 
 #### Returns
 
@@ -185,12 +283,13 @@ Determines whether the specified status code represents a success status.
 
 #### Parameters
 
-- `code` (`number`): The code number of the status.
+- `code` (`number`): The code number of the status (e.g., `200`).
 
 #### Returns
 
-- `result` (`boolean`): True if the status code is success status, false otherwise.
+- `isSuccess` (`boolean`): Returns `true` if the status code represents a success status code (2xx), otherwise returns `false`.
 - `Error`: An error object if something goes wrong, containing details about the issue.
+  In 2.0.0 this will return `false` instead of throwing for unknown codes ([see below](#upcoming-in-200)).
 
 ### Example ([Stackblitz][isSuccess])
 
@@ -202,7 +301,7 @@ console.log(STATUS_CODES.isSuccess(100)); // False
 
 ### 7. List Success Codes
 
-Returns all the success HTTP status codes.
+Provides a list of all the success HTTP status codes.
 
 #### Returns
 
@@ -215,18 +314,19 @@ var STATUS_CODES = require('http-response-status-code');
 console.log(STATUS_CODES.getSuccessCodes()); // [200, 201, ...]
 ```
 
-### 8. Redirectional Code Check
+### 8. Redirection Code Check
 
-Determines whether the specified status code represents a redirectional status.
+Determines whether the specified status code represents a redirection status.
 
 #### Parameters
 
-- `code` (`number`): The code number of the status.
+- `code` (`number`): The code number of the status (e.g., `300`).
 
 #### Returns
 
-- `result` (`boolean`): True if the status code is redirectional status, false otherwise.
+- `isRedirectional` (`boolean`): Returns `true` if the status code represents a redirection status code (3xx), otherwise returns `false`.
 - `Error`: An error object if something goes wrong, containing details about the issue.
+  In 2.0.0 this will return `false` instead of throwing for unknown codes ([see below](#upcoming-in-200)).
 
 ### Example ([Stackblitz][isRedirectional])
 
@@ -236,13 +336,13 @@ console.log(STATUS_CODES.isRedirectional(300)); // True
 console.log(STATUS_CODES.isRedirectional(100)); // False
 ```
 
-### 9. List Redirectional Codes
+### 9. List Redirection Codes
 
-Returns all the redirectional HTTP status codes.
+Provides a list of all the redirection HTTP status codes.
 
 #### Returns
 
-- `result` (`number[]`): An array of all the redirectional HTTP status codes.
+- `result` (`number[]`): An array of all the redirection HTTP status codes.
 
 ### Example ([Stackblitz][getRedirectionalCodes])
 
@@ -257,12 +357,13 @@ Determines whether the specified status code represents a client side error stat
 
 #### Parameters
 
-- `code` (`number`): The code number of the status.
+- `code` (`number`): The code number of the status (e.g., `400`).
 
 #### Returns
 
-- `result` (`boolean`): True if the status code is client side error status, false otherwise.
+- `isClientError` (`boolean`): Returns `true` if the status code represents a client side error code (4xx), otherwise returns `false`.
 - `Error`: An error object if something goes wrong, containing details about the issue.
+  In 2.0.0 this will return `false` instead of throwing for unknown codes ([see below](#upcoming-in-200)).
 
 ### Example ([Stackblitz][isClientError])
 
@@ -274,7 +375,7 @@ console.log(STATUS_CODES.isClientError(100)); // False
 
 ### 11. List Client Side Error Codes
 
-Returns all the client side error HTTP status codes.
+Provides a list of all the client side error HTTP status codes.
 
 #### Returns
 
@@ -293,12 +394,13 @@ Determines whether the specified status code represents a server side error stat
 
 #### Parameters
 
-- `code` (`number`): The code number of the status.
+- `code` (`number`): The code number of the status (e.g., `500`).
 
 #### Returns
 
-- `result` (`boolean`): True if the status code is server side error status, false otherwise.
+- `isServerError` (`boolean`): Returns `true` if the status code represents a server side error code (5xx), otherwise returns `false`.
 - `Error`: An error object if something goes wrong, containing details about the issue.
+  In 2.0.0 this will return `false` instead of throwing for unknown codes ([see below](#upcoming-in-200)).
 
 ### Example ([Stackblitz][isServerError])
 
@@ -310,7 +412,7 @@ console.log(STATUS_CODES.isServerError(100)); // False
 
 ### 13. List Server Side Error Codes
 
-Returns all the server side error HTTP status codes.
+Provides a list of all the server side error HTTP status codes.
 
 #### Returns
 
@@ -329,12 +431,12 @@ Validates whether the provided status code is recognized as valid.
 
 #### Parameters
 
-- `code` (`number`): The code number of the status.
+- `code` (`number`): The code number of the status (e.g., `500`).
 
 #### Returns
 
-- `result` (`boolean`): True if the status code is valid status, false otherwise.
-- `Error`: An error object if something goes wrong, containing details about the issue.
+- `isValidStatusCode` (`boolean`): Returns `true` if the status code represents a valid status code (1xx, 2xx, ..., 5xx), otherwise returns `false`. Never throws.
+  In TypeScript it is a type guard: inside `if (isValidStatusCode(code))`, `code` is narrowed to a known status code.
 
 ### Example ([Stackblitz][isValidStatusCode])
 
@@ -342,6 +444,90 @@ Validates whether the provided status code is recognized as valid.
 var STATUS_CODES = require('http-response-status-code');
 console.log(STATUS_CODES.isValidStatusCode(500)); // True
 console.log(STATUS_CODES.isValidStatusCode(999)); // False
+```
+
+### 15. Web Standard Response Object Helper
+
+Returns an object compatible with the Fetch API `ResponseInit` (`{ status: number, statusText: string }`).
+
+#### Parameters
+
+- `code` (`number | string`): The code number of the status (e.g., `200` or `OK`) or status name (e.g., `"OK"`).
+- `init` (`Record<string, any>`, optional): Additional properties to merge (e.g., `headers`, custom `statusText`).
+
+#### Returns
+
+- `result` (`IResponseInit`): An object containing `status` and `statusText`, merged with any extra options provided.
+- `Error`: An error object if something goes wrong, containing details about the issue.
+
+### Example ([Stackblitz][toResponseInit])
+
+```javascript
+var STATUS_CODES = require('http-response-status-code');
+console.log(STATUS_CODES.toResponseInit(STATUS_CODES.OK));
+// { status: 200, statusText: "OK" }
+
+console.log(STATUS_CODES.toResponseInit(STATUS_CODES.NOT_FOUND, { headers: { "Content-Type": "application/json" } }));
+// { headers: { "Content-Type": "application/json" }, status: 404, statusText: "Not Found" }
+```
+
+### 16. Get Status Class
+
+Returns the class (category) of an HTTP status code. Codes are classified by range ([RFC 9110 §15](https://www.rfc-editor.org/rfc/rfc9110#section-15)), so a code that is not registered but falls inside a class (e.g., `299`) is still classified. Never throws.
+
+#### Parameters
+
+- `code` (`number`): The code number of the status (e.g., `404`).
+
+#### Returns
+
+- `statusClass` (`HttpStatusClass | undefined`): `"Informational"`, `"Success"`, `"Redirectional"`, `"ClientError"` or `"ServerError"`, or `undefined` if the code is not an integer between 100 and 599.
+
+### Example
+
+```javascript
+var STATUS_CODES = require('http-response-status-code');
+console.log(STATUS_CODES.getStatusClass(404)); // "ClientError"
+console.log(STATUS_CODES.getStatusClass(299)); // "Success"
+console.log(STATUS_CODES.getStatusClass(999)); // undefined
+```
+
+### 17. Error Code Check
+
+Determines whether the specified status code represents an error (4xx or 5xx). Never throws.
+
+#### Parameters
+
+- `code` (`number`): The code number of the status (e.g., `404`).
+
+#### Returns
+
+- `isError` (`boolean`): Returns `true` if the status code is a client (4xx) or server (5xx) error, otherwise returns `false`, including for unknown codes.
+
+### Example
+
+```javascript
+var STATUS_CODES = require('http-response-status-code');
+console.log(STATUS_CODES.isError(404)); // True
+console.log(STATUS_CODES.isError(503)); // True
+console.log(STATUS_CODES.isError(200)); // False
+console.log(STATUS_CODES.isError(999)); // False
+```
+
+## Upcoming in 2.0.0
+
+This library is moving to a **non-throwing API**: asking a question about a status code should give you an answer, not an exception.
+
+| Function | Today (1.x) | From 2.0.0 |
+|---|---|---|
+| `isInformational`, `isSuccess`, `isRedirectional`, `isClientError`, `isServerError` | Throws for unknown codes | Returns `false` for anything outside the class, and classifies by range (e.g., `isSuccess(299)` is `true`) |
+| `getStatusCode`, `getStatusName`, `getStatusDescription` | Throws for unknown input | Returns `undefined` |
+| `toResponseInit` | Throws for unknown codes | Unchanged: an invalid status cannot build a valid `Response` |
+
+`getStatusClass`, `isError` and `isValidStatusCode` already follow this model and never throw, so you can adopt them today. To prepare, use `??` for defaults instead of `try`/`catch`:
+
+```javascript
+const name = getStatusName(code) ?? "UNKNOWN"; // 2.0.0
 ```
 
 ## Status Codes
@@ -369,6 +555,7 @@ console.log(STATUS_CODES.isValidStatusCode(999)); // False
 |  303   | HTTP_CODE_303 | SEE_OTHER                       | See Other
 |  304   | HTTP_CODE_304 | NOT_MODIFIED                    | Not Modified
 |  305   | HTTP_CODE_305 | USE_PROXY                       | Use Proxy
+|  306   | HTTP_CODE_306 | SWITCH_PROXY                    | Switch Proxy
 |  307   | HTTP_CODE_307 | TEMPORARY_REDIRECT              | Temporary Redirect
 |  308   | HTTP_CODE_308 | PERMANENT_REDIRECT              | Permanent Redirect
 |  400   | HTTP_CODE_400 | BAD_REQUEST                     | Bad Request
@@ -430,9 +617,11 @@ The original author of the project is [Himanshu Bansal][skillnter]
 
 You can also use the following:
 
-![BTC: qzqmpxux3m56qqhz465u8022q9z63w2sysq4u9ltwj](https://img.shields.io/badge/BTC-qzqmpxux3m56qqhz465u8022q9z63w2sysq4u9ltwj-brightgreen)
+![BTC: bc1p22h4nsad5d8ketyhuvf0vyva6unttxwzzqvkty5r839as0mlclgs72d3mf](https://img.shields.io/badge/BTC-bc1p22h4nsad5d8ketyhuvf0vyva6unttxwzzqvkty5r839as0mlclgs72d3mf-brightgreen)
 
 ![ETH: 0x1D59a291391a3CE17C63D5dC50F258Dc0Ab62889](https://img.shields.io/badge/ETH-0x1D59a291391a3CE17C63D5dC50F258Dc0Ab62889-brightgreen)
+
+![BNB: 0x1D59a291391a3CE17C63D5dC50F258Dc0Ab62889](https://img.shields.io/badge/BNB-0x1D59a291391a3CE17C63D5dC50F258Dc0Ab62889-brightgreen)
 
 ## License
 
@@ -454,3 +643,4 @@ You can also use the following:
 [isServerError]: https://stackblitz.com/edit/http-response-status-code?file=index.js%3AL82
 [getServerErrorCodes]: https://stackblitz.com/edit/http-response-status-code?file=index.js%3AL93
 [isValidStatusCode]: https://stackblitz.com/edit/http-response-status-code?file=index.js%3AL98
+[toResponseInit]: https://stackblitz.com/edit/http-response-status-code?file=index.js%3AL104
