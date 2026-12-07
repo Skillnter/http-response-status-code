@@ -16,6 +16,7 @@ import {
     getServerErrorCodes,
     isValidStatusCode,
     getStatusClass,
+    getStatusReferenceUrl,
     isError,
 } from "./utils";
 import { IResponseInit, HttpStatusClass } from "./interfaces";
@@ -38,6 +39,7 @@ export {
     getServerErrorCodes,
     isValidStatusCode,
     getStatusClass,
+    getStatusReferenceUrl,
     isError,
     IResponseInit,
     HttpStatusClass,

@@ -27,10 +27,11 @@ All HTTP Status Codes from [Wikipedia - List of HTTP status codes](https://en.wi
 ![RFC 9110](https://img.shields.io/badge/RFC%209110-HTTP%20Semantics-6366f1)<!-- Specs, Types & Docs --><!-- Sponsorship & Funding -->
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-121013?logo=github&logoColor=white)](https://skillnter.github.io/http-response-status-code/)
 [![Github Sponsors](https://img.shields.io/badge/GitHub%20Sponsors-30363D?&logo=GitHub-Sponsors&logoColor=EA4AAA)](https://github.com/sponsors/Skillnter)
-[![Open Collective](https://img.shields.io/badge/Open%20Collective-3385FF?logo=open-collective&logoColor=white)](https://opencollective.com/http-response-status-code)
+[![Open Collective](https://img.shields.io/badge/Open%20Collective-3385FF?logo=open-collective&logoColor=white)](https://opencollective.com/skillnter)
 [![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?&logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/skillnter)
 [![Patreon](https://img.shields.io/badge/Patreon-F96854?logo=patreon&logoColor=white)](https://www.patreon.com/skillnter)
-[![PayPal](https://img.shields.io/badge/PayPal-003087?logo=paypal&logoColor=fff)](https://www.paypal.me/skillnte)<!-- Specs, Types & Docs -->
+[![PayPal](https://img.shields.io/badge/PayPal-003087?logo=paypal&logoColor=fff)](https://www.paypal.me/skillnte)
+[![Tidelift](https://img.shields.io/badge/Tidelift-Enterprise-F6914D)](https://tidelift.com/subscription/pkg/npm-http-response-status-code?utm_source=npm-http-response-status-code&utm_medium=referral&utm_campaign=readme)<!-- Sponsorship & Funding -->
 
 ## Features
 
@@ -39,7 +40,7 @@ All HTTP Status Codes from [Wikipedia - List of HTTP status codes](https://en.wi
 - **100% Test Coverage**: Thoroughly tested across all status codes, mappings, and boundary cases.
 - **Tree-Shakeable**: Import only what you use with zero extra bloat in your bundle.
 - **TypeScript First**: Full, accurate TypeScript definitions and autocomplete out of the box.
-- **Comprehensive Toolset**: Retrieve codes, names, reason phrases, category validators (`isSuccess`, `isClientError`, `isError`, etc.), status classes (`getStatusClass`), and categorized code lists.
+- **Comprehensive Toolset**: Retrieve codes, names, reason phrases, category validators (`isSuccess`, `isClientError`, `isError`, etc.), status classes (`getStatusClass`), specification links (`getStatusReferenceUrl`), and categorized code lists.
 
 ## Table of Content
 
@@ -66,10 +67,11 @@ All HTTP Status Codes from [Wikipedia - List of HTTP status codes](https://en.wi
   - [15. Web Standard Response Object Helper](#15-web-standard-response-object-helper)
   - [16. Get Status Class](#16-get-status-class)
   - [17. Error Code Check](#17-error-code-check)
+  - [18. Get Status Reference URL](#18-get-status-reference-url)
 - [Upcoming in 2.0.0](#upcoming-in-200)
 - [Status Codes](#status-codes)
 - [People](#people)
-- [Donations](#donations)
+- [Sponsorship & Support](#sponsorship--support)
 - [License](#license)
 
 ## Installation
@@ -162,6 +164,10 @@ app.get("/api", (req, res) => {
 });
 ```
 
+### Going further: structured error responses
+
+Status codes tell clients *what* went wrong; a consistent error body tells them *why*. If you're hand-writing `res.status(400).json({ ... })` in every route, [`http-error-kit`](https://www.npmjs.com/package/http-error-kit) builds on this package to give you typed, throwable errors (`throw new NotFoundError(...)`) and [RFC 9457 Problem Details](https://www.rfc-editor.org/rfc/rfc9457) responses, with ready-made middleware for Express, Fastify, NestJS, Hono, Koa, Next.js and more under [`@wthek/*`](https://www.npmjs.com/org/wthek).
+
 ## AI Agent Integration
 
 When building with AI coding assistants (Claude Code, Cursor, GitHub Copilot, Antigravity, Devin), add this instruction to your project's `.cursorrules`, `.github/copilot-instructions.md`, or system prompt:
@@ -174,6 +180,8 @@ When building with AI coding assistants (Claude Code, Cursor, GitHub Copilot, An
 ```
 
 Machine-readable instructions are also available in [llms.txt](llms.txt).
+
+**Prefer tools over rules?** [`@wthek/mcp`](https://www.npmjs.com/package/@wthek/mcp) is an MCP server that lets your agent look up status codes and headers, audit your routes for error-handling mistakes, and fetch verified framework recipes. Add it with one line: `npx @wthek/mcp`.
 
 ## Toolset Overview
 
@@ -514,6 +522,27 @@ console.log(STATUS_CODES.isError(200)); // False
 console.log(STATUS_CODES.isError(999)); // False
 ```
 
+### 18. Get Status Reference URL
+
+Returns the URL of the specification that defines the status code, as listed in the [IANA HTTP Status Code Registry](https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml): the RFC section on rfc-editor.org. Use it as the `type` of an [RFC 9457 Problem Details](https://www.rfc-editor.org/rfc/rfc9457) response or as a documentation link. Never throws.
+
+#### Parameters
+
+- `code` (`number`): The code number of the status (e.g., `404`).
+
+#### Returns
+
+- `url` (`string`): The specification URL, or the IANA registry URL for codes that are not registered (e.g., non-standard `419` or `999`).
+
+### Example
+
+```javascript
+var STATUS_CODES = require('http-response-status-code');
+console.log(STATUS_CODES.getStatusReferenceUrl(404)); // "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.5"
+console.log(STATUS_CODES.getStatusReferenceUrl(429)); // "https://www.rfc-editor.org/rfc/rfc6585.html"
+console.log(STATUS_CODES.getStatusReferenceUrl(999)); // "https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml"
+```
+
 ## Upcoming in 2.0.0
 
 This library is moving to a **non-throwing API**: asking a question about a status code should give you an answer, not an exception.
@@ -524,7 +553,7 @@ This library is moving to a **non-throwing API**: asking a question about a stat
 | `getStatusCode`, `getStatusName`, `getStatusDescription` | Throws for unknown input | Returns `undefined` |
 | `toResponseInit` | Throws for unknown codes | Unchanged: an invalid status cannot build a valid `Response` |
 
-`getStatusClass`, `isError` and `isValidStatusCode` already follow this model and never throw, so you can adopt them today. To prepare, use `??` for defaults instead of `try`/`catch`:
+`getStatusClass`, `getStatusReferenceUrl`, `isError` and `isValidStatusCode` already follow this model and never throw, so you can adopt them today. To prepare, use `??` for defaults instead of `try`/`catch`:
 
 ```javascript
 const name = getStatusName(code) ?? "UNKNOWN"; // 2.0.0
@@ -605,15 +634,22 @@ const name = getStatusName(code) ?? "UNKNOWN"; // 2.0.0
 
 The original author of the project is [Himanshu Bansal][skillnter]
 
-## Donations
+## Sponsorship & Support
 
-**This is all voluntary work**, so if you want to support my efforts you can 
+`http-response-status-code` is free and open source. If it saves you time, here is how you can support its development.
 
+### For companies
+
+- **Sponsor the project:** [GitHub Sponsors](https://github.com/sponsors/Skillnter). Company sponsors get their logo in this README.
+- **Enterprise support:** available as part of the [Tidelift Subscription](https://tidelift.com/subscription/pkg/npm-http-response-status-code?utm_source=npm-http-response-status-code&utm_medium=referral&utm_campaign=enterprise). Tidelift gives you commercial support and maintenance for the open-source dependencies you use, and pays the maintainers of the exact packages you depend on.
+
+### For individuals
+
+- [GitHub Sponsors](https://github.com/sponsors/Skillnter)
 - [Buy Me A Coffee](https://www.buymeacoffee.com/skillnter)
-- [Paypal](https://www.paypal.me/skillnte)
-- [GitHub Sponsor](https://github.com/sponsors/Skillnter)
+- [PayPal](https://www.paypal.me/skillnte)
 - [Patreon](https://www.patreon.com/skillnter)
-- [Open Collective](https://opencollective.com/http-response-status-code)
+- [Open Collective](https://opencollective.com/skillnter)
 
 You can also use the following:
 

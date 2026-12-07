@@ -74,6 +74,7 @@ The class validators above (except `isValidStatusCode` and `isError`) throw for 
 - `getStatusName(code: number): string` (e.g. 404 -> `"NOT_FOUND"`)
 - `getStatusDescription(code: number): string` (e.g. 404 -> `"Not Found"`)
 - `getStatusClass(code: number): HttpStatusClass | undefined` (e.g. 404 -> `"ClientError"`, 299 -> `"Success"`, 999 -> `undefined`; never throws)
+- `getStatusReferenceUrl(code: number): string` (the defining RFC section from the IANA registry, e.g. 404 -> `"https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.5"`; unregistered codes -> the IANA registry URL; never throws)
 
 The three `getStatus*` name/code/description lookups throw for unknown input in 1.x; from 2.0.0 they return `undefined` instead.
 
@@ -82,4 +83,5 @@ The three `getStatus*` name/code/description lookups throw for unknown input in 
 2. When creating Web Standard responses, use `toResponseInit(STATUS_CODE, { headers })`.
 3. Use `isClientError(status)` or `isServerError(status)` to branch error handling logic cleanly, or `isError(status)` for any 4xx/5xx.
 4. For codes that may be unknown (e.g., from an upstream service), prefer the non-throwing `getStatusClass` and `isError`.
+5. For the `type` of an RFC 9457 Problem Details body, or a link to a status code's specification, use `getStatusReferenceUrl(status)` instead of a hard-coded documentation site.
 

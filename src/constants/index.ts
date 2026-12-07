@@ -2,6 +2,11 @@ import { CODES } from "./codes.constant";
 import { HTTP_STATUS_MAPPINGS } from "./http-status-codes.constant";
 import { ClassLimits, ClassTypes } from "./class-limit.constant";
 import {
+    RFC_EDITOR_BASE_URL,
+    STATUS_REFERENCES,
+    STATUS_REGISTRY_URL,
+} from "./status-references.constant";
+import {
     IHttpStatusCodes,
     IHttpStatusDescriptions,
     IHttpStatusNames,
@@ -105,4 +110,7 @@ export {
     REDIRECTION_CODES,
     CLIENT_ERROR_CODES,
     SERVER_ERROR_CODES,
+    RFC_EDITOR_BASE_URL,
+    STATUS_REFERENCES,
+    STATUS_REGISTRY_URL,
 };

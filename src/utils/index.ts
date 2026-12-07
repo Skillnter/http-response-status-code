@@ -3,6 +3,7 @@ import {
     getStatusName,
     getStatusDescription,
     getStatusClass,
+    getStatusReferenceUrl,
 } from "./status";
 import { toResponseInit } from "./response";
 import {
@@ -39,5 +40,6 @@ export {
     getClientErrorCodes,
     getServerErrorCodes,
     getStatusClass,
+    getStatusReferenceUrl,
     isError,
 };
