@@ -1,12 +1,13 @@
 {
-    "extends": "./tsconfig.json",
-    "compilerOptions": {
-        "module": "ESNext",
-        "moduleResolution": "node",
-        "outDir": "./dist/esm",
-        "declaration": true,
-        "emitDeclarationOnly": true,
-        "declarationMap": false
-    }
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "node",
+    "outDir": "./dist/esm",
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "declarationMap": false
+  },
+  "include": ["src"],
+  "exclude": []
 }
-

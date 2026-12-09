@@ -6,7 +6,7 @@
  * @property {Object} key.MAX - The maximum value for the class.
  */
 export interface IClassLimits {
-    [key: string]: ILimits;
+  [key: string]: ILimits;
 }
 
 /**
@@ -16,8 +16,8 @@ export interface IClassLimits {
  * @property {number} MAX - The maximum value for the class.
  */
 export interface ILimits {
-    MIN: number;
-    MAX: number;
+  MIN: number;
+  MAX: number;
 }
 
 /**
@@ -26,7 +26,7 @@ export interface ILimits {
  * @property {string} [key] - The class type for the HTTP status code.
  */
 export interface IClassType {
-    [key: string]: string;
+  [key: string]: string;
 }
 
 /**
@@ -34,8 +34,8 @@ export interface IClassType {
  * @typedef {"Informational" | "Success" | "Redirectional" | "ClientError" | "ServerError"} HttpStatusClass
  */
 export type HttpStatusClass =
-    | "Informational"
-    | "Success"
-    | "Redirectional"
-    | "ClientError"
-    | "ServerError";
+  | "Informational"
+  | "Success"
+  | "Redirectional"
+  | "ClientError"
+  | "ServerError";

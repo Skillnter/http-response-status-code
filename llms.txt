@@ -51,7 +51,7 @@ getStatusDescription(500); // "Internal Server Error"
 Every standard status code is exported as an uppercase named constant:
 - `OK` (200), `CREATED` (201), `ACCEPTED` (202), `NO_CONTENT` (204)
 - `MOVED_PERMANENTLY` (301), `FOUND` (302), `NOT_MODIFIED` (304)
-- `BAD_REQUEST` (400), `UNAUTHORIZED` (401), `FORBIDDEN` (403), `NOT_FOUND` (404), `CONFLICT` (409), `UNPROCESSABLE_ENTITY` (422), `TOO_MANY_REQUESTS` (429)
+- `BAD_REQUEST` (400), `UNAUTHORIZED` (401), `FORBIDDEN` (403), `NOT_FOUND` (404), `CONFLICT` (409), `UNPROCESSABLE_CONTENT` (422), `TOO_MANY_REQUESTS` (429)
 - `INTERNAL_SERVER_ERROR` (500), `BAD_GATEWAY` (502), `SERVICE_UNAVAILABLE` (503), `GATEWAY_TIMEOUT` (504)
 
 ### Web Standards Helper
@@ -64,24 +64,28 @@ Every standard status code is exported as an uppercase named constant:
 - `isRedirectional(code: number): boolean` (300–399)
 - `isClientError(code: number): boolean` (400–499)
 - `isServerError(code: number): boolean` (500–599)
-- `isValidStatusCode(code: number): code is CODES` (type guard, never throws)
-- `isError(code: number): boolean` (400–599, never throws)
+- `isValidStatusCode(code: number): code is CODES` (known to this library, including unofficial 122/419/420; type guard)
+- `isRegisteredStatusCode(code: number): boolean` (IANA-registered codes only)
+- `isError(code: number): boolean` (400–599)
 
-The class validators above (except `isValidStatusCode` and `isError`) throw for unknown codes in 1.x; from 2.0.0 they return `false` instead.
+All validators classify by range and return `false` for unknown codes; none throw. Pass status codes as numbers (the TypeScript signatures take `number`). For untyped JavaScript input, an exact three-digit string such as `"404"` is also accepted and treated as `404`.
 
 ### Metadata Lookups
-- `getStatusCode(name: string): number` (e.g. `"NOT_FOUND"` -> 404)
-- `getStatusName(code: number): string` (e.g. 404 -> `"NOT_FOUND"`)
-- `getStatusDescription(code: number): string` (e.g. 404 -> `"Not Found"`)
+- `getStatusCode(name: string): number | undefined` (e.g. `"NOT_FOUND"` -> 404)
+- `getStatusName(code: number): string | undefined` (e.g. 404 -> `"NOT_FOUND"`)
+- `getStatusDescription(code: number): string | undefined` (e.g. 404 -> `"Not Found"`)
 - `getStatusClass(code: number): HttpStatusClass | undefined` (e.g. 404 -> `"ClientError"`, 299 -> `"Success"`, 999 -> `undefined`; never throws)
 - `getStatusReferenceUrl(code: number): string` (the defining RFC section from the IANA registry, e.g. 404 -> `"https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.5"`; unregistered codes -> the IANA registry URL; never throws)
 
-The three `getStatus*` name/code/description lookups throw for unknown input in 1.x; from 2.0.0 they return `undefined` instead.
+These return `undefined` for unknown input; use `??` for a default.
+
+### Deprecated names (2.0.0)
+RFC 9110 names replace the 1.x ones: `FOUND` (was `MOVED_TEMPORARILY`), `CONTENT_TOO_LARGE` (was `REQUEST_TOO_LONG`), `URI_TOO_LONG` (was `REQUEST_URI_TOO_LONG`), `RANGE_NOT_SATISFIABLE` (was `REQUESTED_RANGE_NOT_SATISFIABLE`), `UNPROCESSABLE_CONTENT` (was `UNPROCESSABLE_ENTITY`). The old names still work but are deprecated; always generate the new names.
 
 ## Guidelines for AI Coding Agents
 1. Use named constants (e.g. `BAD_REQUEST`, `NOT_FOUND`) instead of magic numbers.
 2. When creating Web Standard responses, use `toResponseInit(STATUS_CODE, { headers })`.
 3. Use `isClientError(status)` or `isServerError(status)` to branch error handling logic cleanly, or `isError(status)` for any 4xx/5xx.
-4. For codes that may be unknown (e.g., from an upstream service), prefer the non-throwing `getStatusClass` and `isError`.
+4. No lookup or validator throws; `toResponseInit` throws for unknown codes and for 1xx (a `Response` cannot carry them).
 5. For the `type` of an RFC 9457 Problem Details body, or a link to a status code's specification, use `getStatusReferenceUrl(status)` instead of a hard-coded documentation site.
 

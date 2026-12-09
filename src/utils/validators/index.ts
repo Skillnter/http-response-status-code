@@ -1,134 +1,132 @@
-import { ClassLimits, ClassTypes, CODES } from "../../constants";
+import { ClassTypes, CODES, STATUS_REFERENCES } from "../../constants";
 import { getStatusClass } from "../status";
+import { normalizeStatusCode } from "../normalize";
 
 /**
- * Determines whether the specified status code represents an informational status.
+ * Determines whether the specified status code is informational (1xx). Never throws.
+ * Classifies by range (RFC 9110 §15), so unregistered codes such as `199` count too.
  * @name Informational Code Check
  * @param {number} code - The code number of the status (e.g., `100`).
- * @returns {boolean} isInformational - Returns `true` if the status code represents a informational status code (1xx), otherwise returns `false`.
- * @throws {Error} An error object if something goes wrong, containing details about the issue.
- * In 2.0.0 this will return `false` instead of throwing for unknown codes.
+ * @returns {boolean} isInformational - `true` for any integer from 100 to 199, otherwise `false`. A three-digit string such as `"404"` is treated as the number.
  *
  * @example
  * var STATUS_CODES = require('http-response-status-code');
- * console.log(STATUS_CODES.isInformational(100)); // True
- * console.log(STATUS_CODES.isInformational(200)); // False
+ * console.log(STATUS_CODES.isInformational(100)); // true
+ * console.log(STATUS_CODES.isInformational(200)); // false
+ * console.log(STATUS_CODES.isInformational(999)); // false
  */
 export function isInformational(code: number): boolean {
-    if (Object.prototype.hasOwnProperty.call(CODES, code)) {
-        return (
-            code <= ClassLimits.Informational.MAX &&
-            code >= ClassLimits.Informational.MIN
-        );
-    }
-    throw new Error(`Status code does not exist: ${code}`);
+  return getStatusClass(code) === ClassTypes.INFORMATIONAL;
 }
 
 /**
- * Determines whether the specified status code represents a success status.
+ * Determines whether the specified status code is a success (2xx). Never throws.
+ * Classifies by range (RFC 9110 §15), so unregistered codes such as `299` count too.
  * @name Success Code Check
  * @param {number} code - The code number of the status (e.g., `200`).
- * @returns {boolean} isSuccess - Returns `true` if the status code represents a success status code (2xx), otherwise returns `false`.
- * @throws {Error} An error object if something goes wrong, containing details about the issue.
- * In 2.0.0 this will return `false` instead of throwing for unknown codes.
+ * @returns {boolean} isSuccess - `true` for any integer from 200 to 299, otherwise `false`. A three-digit string such as `"404"` is treated as the number.
  *
  * @example
  * var STATUS_CODES = require('http-response-status-code');
- * console.log(STATUS_CODES.isSuccess(200)); // True
- * console.log(STATUS_CODES.isSuccess(100)); // False
+ * console.log(STATUS_CODES.isSuccess(200)); // true
+ * console.log(STATUS_CODES.isSuccess(299)); // true
+ * console.log(STATUS_CODES.isSuccess(999)); // false
  */
 export function isSuccess(code: number): boolean {
-    if (Object.prototype.hasOwnProperty.call(CODES, code)) {
-        return (
-            code <= ClassLimits.Success.MAX && code >= ClassLimits.Success.MIN
-        );
-    }
-    throw new Error(`Status code does not exist: ${code}`);
+  return getStatusClass(code) === ClassTypes.SUCCESS;
 }
 
 /**
- * Determines whether the specified status code represents a redirection status.
+ * Determines whether the specified status code is a redirection (3xx). Never throws.
+ * Classifies by range (RFC 9110 §15), so unregistered codes such as `399` count too.
  * @name Redirection Code Check
  * @param {number} code - The code number of the status (e.g., `300`).
- * @returns {boolean} isRedirectional - Returns `true` if the status code represents a redirection status code (3xx), otherwise returns `false`.
- * @throws {Error} An error object if something goes wrong, containing details about the issue.
- * In 2.0.0 this will return `false` instead of throwing for unknown codes.
+ * @returns {boolean} isRedirectional - `true` for any integer from 300 to 399, otherwise `false`. A three-digit string such as `"404"` is treated as the number.
  *
  * @example
  * var STATUS_CODES = require('http-response-status-code');
- * console.log(STATUS_CODES.isRedirectional(300)); // True
- * console.log(STATUS_CODES.isRedirectional(100)); // False
+ * console.log(STATUS_CODES.isRedirectional(301)); // true
+ * console.log(STATUS_CODES.isRedirectional(404)); // false
+ * console.log(STATUS_CODES.isRedirectional(999)); // false
  */
 export function isRedirectional(code: number): boolean {
-    if (Object.prototype.hasOwnProperty.call(CODES, code)) {
-        return (
-            code <= ClassLimits.Redirectional.MAX &&
-            code >= ClassLimits.Redirectional.MIN
-        );
-    }
-    throw new Error(`Status code does not exist: ${code}`);
+  return getStatusClass(code) === ClassTypes.REDIRECTION;
 }
 
 /**
- * Determines whether the specified status code represents a client side error status.
+ * Determines whether the specified status code is a client error (4xx). Never throws.
+ * Classifies by range (RFC 9110 §15), so unregistered codes such as `499` count too.
  * @name Client Error Code Check
  * @param {number} code - The code number of the status (e.g., `400`).
- * @returns {boolean} isClientError - Returns `true` if the status code represents a client side error status code (4xx), otherwise returns `false`.
- * @throws {Error} An error object if something goes wrong, containing details about the issue.
- * In 2.0.0 this will return `false` instead of throwing for unknown codes.
+ * @returns {boolean} isClientError - `true` for any integer from 400 to 499, otherwise `false`. A three-digit string such as `"404"` is treated as the number.
  *
  * @example
  * var STATUS_CODES = require('http-response-status-code');
- * console.log(STATUS_CODES.isClientError(400)); // True
- * console.log(STATUS_CODES.isClientError(100)); // False
+ * console.log(STATUS_CODES.isClientError(404)); // true
+ * console.log(STATUS_CODES.isClientError(500)); // false
+ * console.log(STATUS_CODES.isClientError(undefined)); // false
  */
 export function isClientError(code: number): boolean {
-    if (Object.prototype.hasOwnProperty.call(CODES, code)) {
-        return (
-            code <= ClassLimits.ClientError.MAX &&
-            code >= ClassLimits.ClientError.MIN
-        );
-    }
-    throw new Error(`Status code does not exist: ${code}`);
+  return getStatusClass(code) === ClassTypes.CLIENT_ERROR;
 }
 
 /**
- * Determines whether the specified status code represents a server side error status.
+ * Determines whether the specified status code is a server error (5xx). Never throws.
+ * Classifies by range (RFC 9110 §15), so unregistered codes such as `599` count too.
  * @name Server Error Code Check
  * @param {number} code - The code number of the status (e.g., `500`).
- * @returns {boolean} isServerError - Returns `true` if the status code represents a server side error status code (5xx), otherwise returns `false`.
- * @throws {Error} An error object if something goes wrong, containing details about the issue.
- * In 2.0.0 this will return `false` instead of throwing for unknown codes.
+ * @returns {boolean} isServerError - `true` for any integer from 500 to 599, otherwise `false`. A three-digit string such as `"404"` is treated as the number.
  *
  * @example
  * var STATUS_CODES = require('http-response-status-code');
- * console.log(STATUS_CODES.isServerError(500)); // True
- * console.log(STATUS_CODES.isServerError(100)); // False
+ * console.log(STATUS_CODES.isServerError(503)); // true
+ * console.log(STATUS_CODES.isServerError(404)); // false
+ * console.log(STATUS_CODES.isServerError(999)); // false
  */
 export function isServerError(code: number): boolean {
-    if (Object.prototype.hasOwnProperty.call(CODES, code)) {
-        return (
-            code <= ClassLimits.ServerError.MAX &&
-            code >= ClassLimits.ServerError.MIN
-        );
-    }
-    throw new Error(`Status code does not exist: ${code}`);
+  return getStatusClass(code) === ClassTypes.SERVER_ERROR;
 }
 
 /**
- * Validates whether the provided status code is recognized as valid.
+ * Determines whether this library knows the status code: every IANA-registered code plus
+ * common non-standard ones (e.g. `122`, `419`, `420`). Never throws.
+ * To accept only IANA-registered codes, use `isRegisteredStatusCode`.
  * @name Valid Code Check
  * @param {number} code - The code number of the status (e.g., `500`).
- * @returns {boolean} isValidStatusCode - Returns `true` if the status code represents a valid status code (1xx, 2xx, ..., 5xx), otherwise returns `false`.
+ * @returns {boolean} isValidStatusCode - `true` if the code is known to this library, otherwise `false`.
  * In TypeScript it also narrows `code` to a known status code.
  *
  * @example
  * var STATUS_CODES = require('http-response-status-code');
- * console.log(STATUS_CODES.isValidStatusCode(500)); // True
- * console.log(STATUS_CODES.isValidStatusCode(999)); // False
+ * console.log(STATUS_CODES.isValidStatusCode(500)); // true
+ * console.log(STATUS_CODES.isValidStatusCode(419)); // true (non-standard)
+ * console.log(STATUS_CODES.isValidStatusCode(999)); // false
  */
 export function isValidStatusCode(code: number): code is CODES {
-    return Object.prototype.hasOwnProperty.call(CODES, code);
+  const status = normalizeStatusCode(code);
+  return (
+    status !== undefined && Object.prototype.hasOwnProperty.call(CODES, status)
+  );
+}
+
+/**
+ * Determines whether the status code is registered in the IANA HTTP Status Code Registry.
+ * Non-standard codes such as `122`, `419` and `420` return `false`. Never throws.
+ * @name Registered Code Check
+ * @param {number} code - The code number of the status (e.g., `404`).
+ * @returns {boolean} isRegisteredStatusCode - `true` if IANA lists the code, otherwise `false`.
+ *
+ * @example
+ * var STATUS_CODES = require('http-response-status-code');
+ * console.log(STATUS_CODES.isRegisteredStatusCode(404)); // true
+ * console.log(STATUS_CODES.isRegisteredStatusCode(419)); // false
+ */
+export function isRegisteredStatusCode(code: number): boolean {
+  const status = normalizeStatusCode(code);
+  return (
+    status !== undefined &&
+    Object.prototype.hasOwnProperty.call(STATUS_REFERENCES, status)
+  );
 }
 
 /**
@@ -145,9 +143,5 @@ export function isValidStatusCode(code: number): code is CODES {
  * console.log(STATUS_CODES.isError(999)); // False
  */
 export function isError(code: number): boolean {
-    const statusClass = getStatusClass(code);
-    return (
-        statusClass === ClassTypes.CLIENT_ERROR ||
-        statusClass === ClassTypes.SERVER_ERROR
-    );
+  return isClientError(code) || isServerError(code);
 }

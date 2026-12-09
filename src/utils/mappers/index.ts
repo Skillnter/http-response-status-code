@@ -1,10 +1,10 @@
 import { CODES } from "../../constants";
 import {
-    IClassLimits,
-    IHttpStatusCodes,
-    IHttpStatusDescriptions,
-    IHttpStatusMappings,
-    IHttpStatusNames,
+  IClassLimits,
+  IHttpStatusCodes,
+  IHttpStatusDescriptions,
+  IHttpStatusMappings,
+  IHttpStatusNames,
 } from "../../interfaces";
 
 /**
@@ -14,15 +14,15 @@ import {
  * @type {Object<number, string>}
  */
 export function mapCodesToNames(
-    httpStatusMappings: IHttpStatusMappings
+  httpStatusMappings: IHttpStatusMappings,
 ): IHttpStatusNames {
-    const result: IHttpStatusNames = {};
-    for (const key in httpStatusMappings) {
-        if (Object.prototype.hasOwnProperty.call(httpStatusMappings, key)) {
-            result[httpStatusMappings[key].code] = key;
-        }
+  const result: IHttpStatusNames = {};
+  for (const key in httpStatusMappings) {
+    if (Object.prototype.hasOwnProperty.call(httpStatusMappings, key)) {
+      result[httpStatusMappings[key].code] = key;
     }
-    return Object.freeze(result);
+  }
+  return Object.freeze(result);
 }
 
 /**
@@ -32,15 +32,15 @@ export function mapCodesToNames(
  * @type {Object<string, number>}
  */
 export function mapNamesToCodes(
-    httpStatusMappings: IHttpStatusMappings
+  httpStatusMappings: IHttpStatusMappings,
 ): IHttpStatusCodes {
-    const result: IHttpStatusCodes = {};
-    for (const key in httpStatusMappings) {
-        if (Object.prototype.hasOwnProperty.call(httpStatusMappings, key)) {
-            result[key] = httpStatusMappings[key].code;
-        }
+  const result: IHttpStatusCodes = {};
+  for (const key in httpStatusMappings) {
+    if (Object.prototype.hasOwnProperty.call(httpStatusMappings, key)) {
+      result[key] = httpStatusMappings[key].code;
     }
-    return Object.freeze(result);
+  }
+  return Object.freeze(result);
 }
 
 /**
@@ -50,16 +50,16 @@ export function mapNamesToCodes(
  * @type {Object<number, string>}
  */
 export function mapCodesToDescriptions(
-    httpStatusMappings: IHttpStatusMappings
+  httpStatusMappings: IHttpStatusMappings,
 ): IHttpStatusDescriptions {
-    const result: IHttpStatusDescriptions = {};
-    for (const key in httpStatusMappings) {
-        if (Object.prototype.hasOwnProperty.call(httpStatusMappings, key)) {
-            result[httpStatusMappings[key].code] =
-                httpStatusMappings[key].description;
-        }
+  const result: IHttpStatusDescriptions = {};
+  for (const key in httpStatusMappings) {
+    if (Object.prototype.hasOwnProperty.call(httpStatusMappings, key)) {
+      result[httpStatusMappings[key].code] =
+        httpStatusMappings[key].description;
     }
-    return Object.freeze(result);
+  }
+  return Object.freeze(result);
 }
 
 /**
@@ -71,22 +71,22 @@ export function mapCodesToDescriptions(
  * @throws {Error} An error if the type does not exist.
  */
 export function listCodes(
-    classLimits: IClassLimits,
-    codesEnum: typeof CODES,
-    type: string
+  classLimits: IClassLimits,
+  codesEnum: typeof CODES,
+  type: string,
 ): number[] {
-    const codes: number[] = [];
-    if (Object.prototype.hasOwnProperty.call(classLimits, type)) {
-        for (
-            let code = classLimits[type].MIN;
-            code <= classLimits[type].MAX;
-            code++
-        ) {
-            if (Object.prototype.hasOwnProperty.call(codesEnum, code)) {
-                codes.push(code);
-            }
-        }
-        return Object.freeze(codes) as number[];
+  const codes: number[] = [];
+  if (Object.prototype.hasOwnProperty.call(classLimits, type)) {
+    for (
+      let code = classLimits[type].MIN;
+      code <= classLimits[type].MAX;
+      code++
+    ) {
+      if (Object.prototype.hasOwnProperty.call(codesEnum, code)) {
+        codes.push(code);
+      }
     }
-    throw new Error(`Type of HTTP status does not exist: ${type}`);
+    return Object.freeze(codes) as number[];
+  }
+  throw new Error(`Type of HTTP status does not exist: ${type}`);
 }

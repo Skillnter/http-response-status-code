@@ -57,8 +57,8 @@ All HTTP Status Codes from [Wikipedia - List of HTTP status codes](https://en.wi
   - [5. List Informational Codes](#5-list-informational-codes)
   - [6. Success Code Check](#6-success-code-check)
   - [7. List Success Codes](#7-list-success-codes)
-  - [8. Redirectional Code Check](#8-redirectional-code-check)
-  - [9. List Redirectional Codes](#9-list-redirectional-codes)
+  - [8. Redirection Code Check](#8-redirection-code-check)
+  - [9. List Redirection Codes](#9-list-redirection-codes)
   - [10. Client Error Code Check](#10-client-error-code-check)
   - [11. List Client Side Error Codes](#11-list-client-side-error-codes)
   - [12. Server Error Code Check](#12-server-error-code-check)
@@ -68,7 +68,7 @@ All HTTP Status Codes from [Wikipedia - List of HTTP status codes](https://en.wi
   - [16. Get Status Class](#16-get-status-class)
   - [17. Error Code Check](#17-error-code-check)
   - [18. Get Status Reference URL](#18-get-status-reference-url)
-- [Upcoming in 2.0.0](#upcoming-in-200)
+- [Migrating from 1.x](#migrating-from-1x)
 - [Status Codes](#status-codes)
 - [People](#people)
 - [Sponsorship & Support](#sponsorship--support)
@@ -84,6 +84,8 @@ npm install http-response-status-code
 
 ```javascript
 var STATUS_CODES = require('http-response-status-code');
+// OR
+import STATUS_CODES from 'http-response-status-code'; // since 2.0.0
 // OR
 import * as STATUS_CODES from 'http-response-status-code';
 // OR
@@ -196,8 +198,7 @@ Returns the HTTP status code from status code name.
 #### Returns
 
 - `code` (`number`): The code number of the status if code exists.
-- `Error`: An error object if something goes wrong, containing details about the issue.
-  In 2.0.0 this will return `undefined` instead of throwing ([see below](#upcoming-in-200)).
+- `undefined` if the input is not a known status. Never throws (since 2.0.0).
 
 ### Example ([Stackblitz][getStatusCode])
 
@@ -217,8 +218,7 @@ Returns the HTTP status code name from status code (e.g., `418`).
 #### Returns
 
 - `name` (`String`): The name of the status code if name exists.
-- `Error`: An error object if something goes wrong, containing details about the issue.
-  In 2.0.0 this will return `undefined` instead of throwing ([see below](#upcoming-in-200)).
+- `undefined` if the input is not a known status. Never throws (since 2.0.0).
 
 ### Example ([Stackblitz][getStatusName])
 
@@ -238,8 +238,7 @@ Returns the status description from HTTP status code (e.g., `418`).
 #### Returns
 
 - `name` (`String`): The description of the status code if code exists.
-- `Error`: An error object if something goes wrong, containing details about the issue.
-  In 2.0.0 this will return `undefined` instead of throwing ([see below](#upcoming-in-200)).
+- `undefined` if the input is not a known status. Never throws (since 2.0.0).
 
 ### Example ([Stackblitz][getStatusDescription])
 
@@ -259,8 +258,7 @@ Determines whether the specified status code represents an informational status.
 #### Returns
 
 - `isInformational` (`boolean`): Returns `true` if the status code represents a informational status code (1xx), otherwise returns `false`.
-- `Error`: An error object if something goes wrong, containing details about the issue.
-  In 2.0.0 this will return `false` instead of throwing for unknown codes ([see below](#upcoming-in-200)).
+  Codes are classified by range, so a code in the class that this library does not list still returns `true` (e.g., `isSuccess(299)`); anything else, including unknown codes, returns `false`. Never throws (since 2.0.0).
 
 ### Example ([Stackblitz][isInformational])
 
@@ -296,8 +294,7 @@ Determines whether the specified status code represents a success status.
 #### Returns
 
 - `isSuccess` (`boolean`): Returns `true` if the status code represents a success status code (2xx), otherwise returns `false`.
-- `Error`: An error object if something goes wrong, containing details about the issue.
-  In 2.0.0 this will return `false` instead of throwing for unknown codes ([see below](#upcoming-in-200)).
+  Codes are classified by range, so a code in the class that this library does not list still returns `true` (e.g., `isSuccess(299)`); anything else, including unknown codes, returns `false`. Never throws (since 2.0.0).
 
 ### Example ([Stackblitz][isSuccess])
 
@@ -333,8 +330,7 @@ Determines whether the specified status code represents a redirection status.
 #### Returns
 
 - `isRedirectional` (`boolean`): Returns `true` if the status code represents a redirection status code (3xx), otherwise returns `false`.
-- `Error`: An error object if something goes wrong, containing details about the issue.
-  In 2.0.0 this will return `false` instead of throwing for unknown codes ([see below](#upcoming-in-200)).
+  Codes are classified by range, so a code in the class that this library does not list still returns `true` (e.g., `isSuccess(299)`); anything else, including unknown codes, returns `false`. Never throws (since 2.0.0).
 
 ### Example ([Stackblitz][isRedirectional])
 
@@ -370,8 +366,7 @@ Determines whether the specified status code represents a client side error stat
 #### Returns
 
 - `isClientError` (`boolean`): Returns `true` if the status code represents a client side error code (4xx), otherwise returns `false`.
-- `Error`: An error object if something goes wrong, containing details about the issue.
-  In 2.0.0 this will return `false` instead of throwing for unknown codes ([see below](#upcoming-in-200)).
+  Codes are classified by range, so a code in the class that this library does not list still returns `true` (e.g., `isSuccess(299)`); anything else, including unknown codes, returns `false`. Never throws (since 2.0.0).
 
 ### Example ([Stackblitz][isClientError])
 
@@ -407,8 +402,7 @@ Determines whether the specified status code represents a server side error stat
 #### Returns
 
 - `isServerError` (`boolean`): Returns `true` if the status code represents a server side error code (5xx), otherwise returns `false`.
-- `Error`: An error object if something goes wrong, containing details about the issue.
-  In 2.0.0 this will return `false` instead of throwing for unknown codes ([see below](#upcoming-in-200)).
+  Codes are classified by range, so a code in the class that this library does not list still returns `true` (e.g., `isSuccess(299)`); anything else, including unknown codes, returns `false`. Never throws (since 2.0.0).
 
 ### Example ([Stackblitz][isServerError])
 
@@ -443,8 +437,10 @@ Validates whether the provided status code is recognized as valid.
 
 #### Returns
 
-- `isValidStatusCode` (`boolean`): Returns `true` if the status code represents a valid status code (1xx, 2xx, ..., 5xx), otherwise returns `false`. Never throws.
+- `isValidStatusCode` (`boolean`): Returns `true` if the code is one this library knows (it is in `CODES`, including the unofficial `122`, `419` and `420`), otherwise returns `false`. Never throws.
   In TypeScript it is a type guard: inside `if (isValidStatusCode(code))`, `code` is narrowed to a known status code.
+
+To accept only codes in the [IANA HTTP Status Code Registry](https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml), use `isRegisteredStatusCode` (since 2.0.0):
 
 ### Example ([Stackblitz][isValidStatusCode])
 
@@ -452,6 +448,8 @@ Validates whether the provided status code is recognized as valid.
 var STATUS_CODES = require('http-response-status-code');
 console.log(STATUS_CODES.isValidStatusCode(500)); // True
 console.log(STATUS_CODES.isValidStatusCode(999)); // False
+console.log(STATUS_CODES.isValidStatusCode(419)); // True (known, unofficial)
+console.log(STATUS_CODES.isRegisteredStatusCode(419)); // False (not IANA-registered)
 ```
 
 ### 15. Web Standard Response Object Helper
@@ -466,7 +464,10 @@ Returns an object compatible with the Fetch API `ResponseInit` (`{ status: numbe
 #### Returns
 
 - `result` (`IResponseInit`): An object containing `status` and `statusText`, merged with any extra options provided.
-- `Error`: An error object if something goes wrong, containing details about the issue.
+- `Error`: Thrown if the code or name is unknown, since an invalid status cannot build a valid `Response`.
+- `RangeError`: Thrown for informational (1xx) codes (since 2.0.0). The Fetch API `Response` constructor only accepts 200–599.
+
+`204`, `205` and `304` are null-body statuses: pass `null` as the body (`new Response(null, toResponseInit(NO_CONTENT))`), or `Response` throws.
 
 ### Example ([Stackblitz][toResponseInit])
 
@@ -543,21 +544,49 @@ console.log(STATUS_CODES.getStatusReferenceUrl(429)); // "https://www.rfc-editor
 console.log(STATUS_CODES.getStatusReferenceUrl(999)); // "https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml"
 ```
 
-## Upcoming in 2.0.0
+## Migrating from 1.x
 
-This library is moving to a **non-throwing API**: asking a question about a status code should give you an answer, not an exception.
+2.0.0 moves to a **non-throwing API**: asking a question about a status code gives you an answer, not an exception. It also adopts the [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110#section-15) reason phrases.
 
-| Function | Today (1.x) | From 2.0.0 |
+### Behaviour changes
+
+| Function | 1.x | 2.0.0 |
 |---|---|---|
 | `isInformational`, `isSuccess`, `isRedirectional`, `isClientError`, `isServerError` | Throws for unknown codes | Returns `false` for anything outside the class, and classifies by range (e.g., `isSuccess(299)` is `true`) |
 | `getStatusCode`, `getStatusName`, `getStatusDescription` | Throws for unknown input | Returns `undefined` |
-| `toResponseInit` | Throws for unknown codes | Unchanged: an invalid status cannot build a valid `Response` |
+| `toResponseInit` | Throws for unknown codes; returned an unusable init for 1xx | Still throws for unknown codes; throws `RangeError` for 1xx |
 
-`getStatusClass`, `getStatusReferenceUrl`, `isError` and `isValidStatusCode` already follow this model and never throw, so you can adopt them today. To prepare, use `??` for defaults instead of `try`/`catch`:
+Replace `try`/`catch` with `??`:
 
 ```javascript
-const name = getStatusName(code) ?? "UNKNOWN"; // 2.0.0
+// 1.x
+let name;
+try { name = getStatusName(code); } catch { name = "UNKNOWN"; }
+
+// 2.0.0
+const name = getStatusName(code) ?? "UNKNOWN";
 ```
+
+In TypeScript, `getStatusCode`, `getStatusName` and `getStatusDescription` now return `T | undefined`. Where you pass the result on, handle `undefined` or use a named constant instead (`toResponseInit(OK)` rather than `toResponseInit(getStatusCode("OK"))`).
+
+### Renamed constants (RFC 9110)
+
+| Code | 1.x name (deprecated) | 2.0.0 name | 2.0.0 description |
+|---|---|---|---|
+| 203 | `NON_AUTHORITATIVE_INFORMATION` (unchanged) | `NON_AUTHORITATIVE_INFORMATION` | Non-Authoritative Information |
+| 302 | `MOVED_TEMPORARILY` | `FOUND` | Found |
+| 413 | `REQUEST_TOO_LONG` | `CONTENT_TOO_LARGE` | Content Too Large |
+| 414 | `REQUEST_URI_TOO_LONG` | `URI_TOO_LONG` | URI Too Long |
+| 416 | `REQUESTED_RANGE_NOT_SATISFIABLE` | `RANGE_NOT_SATISFIABLE` | Range Not Satisfiable |
+| 422 | `UNPROCESSABLE_ENTITY` | `UNPROCESSABLE_CONTENT` | Unprocessable Content |
+
+The 1.x names still work: they are exported with the same values and marked `@deprecated`, and `getStatusCode` and `toResponseInit` still accept them. They will be removed in 3.0.0. `getStatusName` returns the new name, and `getStatusDescription` returns the new phrase, so update any code that compares against the old strings.
+
+### New
+
+- Default import in ES modules: `import STATUS_CODES from "http-response-status-code"` gives the same object as `import * as STATUS_CODES`. In 1.x this failed in every ESM setup. `require()` is unchanged.
+- `isRegisteredStatusCode(code)`: `true` only for codes in the IANA registry.
+- Status codes as strings: pass numbers as before (the TypeScript signatures take `number`), but for untyped JavaScript input every lookup and check also accepts an exact three-digit string and treats it as the number, so `getStatusName("404")` is `"NOT_FOUND"` and `isError("404")` is `true`. In 1.x this worked for most functions but not `getStatusClass` and `isError`. Other forms such as `" 404"` or `"404.0"` are not status codes. `isValidStatusCode` keeps its 1.x meaning (codes this library knows, including the unofficial `122`, `419`, `420`).
 
 ## Status Codes
 
@@ -571,7 +600,7 @@ const name = getStatusName(code) ?? "UNKNOWN"; // 2.0.0
 |  200   | HTTP_CODE_200 | OK                              | OK
 |  201   | HTTP_CODE_201 | CREATED                         | Created
 |  202   | HTTP_CODE_202 | ACCEPTED                        | Accepted
-|  203   | HTTP_CODE_203 | NON_AUTHORITATIVE_INFORMATION   | Non Authoritative Information
+|  203   | HTTP_CODE_203 | NON_AUTHORITATIVE_INFORMATION   | Non-Authoritative Information
 |  204   | HTTP_CODE_204 | NO_CONTENT                      | No Content
 |  205   | HTTP_CODE_205 | RESET_CONTENT                   | Reset Content
 |  206   | HTTP_CODE_206 | PARTIAL_CONTENT                 | Partial Content
@@ -580,7 +609,7 @@ const name = getStatusName(code) ?? "UNKNOWN"; // 2.0.0
 |  226   | HTTP_CODE_226 | IM_USED                         | IM Used
 |  300   | HTTP_CODE_300 | MULTIPLE_CHOICES                | Multiple Choices
 |  301   | HTTP_CODE_301 | MOVED_PERMANENTLY               | Moved Permanently
-|  302   | HTTP_CODE_302 | MOVED_TEMPORARILY               | Moved Temporarily
+|  302   | HTTP_CODE_302 | FOUND                           | Found
 |  303   | HTTP_CODE_303 | SEE_OTHER                       | See Other
 |  304   | HTTP_CODE_304 | NOT_MODIFIED                    | Not Modified
 |  305   | HTTP_CODE_305 | USE_PROXY                       | Use Proxy
@@ -600,16 +629,16 @@ const name = getStatusName(code) ?? "UNKNOWN"; // 2.0.0
 |  410   | HTTP_CODE_410 | GONE                            | Gone
 |  411   | HTTP_CODE_411 | LENGTH_REQUIRED                 | Length Required
 |  412   | HTTP_CODE_412 | PRECONDITION_FAILED             | Precondition Failed
-|  413   | HTTP_CODE_413 | REQUEST_TOO_LONG                | Request Entity Too Large
-|  414   | HTTP_CODE_414 | REQUEST_URI_TOO_LONG            | Request-URI Too Long
+|  413   | HTTP_CODE_413 | CONTENT_TOO_LARGE               | Content Too Large
+|  414   | HTTP_CODE_414 | URI_TOO_LONG                    | URI Too Long
 |  415   | HTTP_CODE_415 | UNSUPPORTED_MEDIA_TYPE          | Unsupported Media Type
-|  416   | HTTP_CODE_416 | REQUESTED_RANGE_NOT_SATISFIABLE | Requested Range Not Satisfiable
+|  416   | HTTP_CODE_416 | RANGE_NOT_SATISFIABLE           | Range Not Satisfiable
 |  417   | HTTP_CODE_417 | EXPECTATION_FAILED              | Expectation Failed
 |  418   | HTTP_CODE_418 | IM_A_TEAPOT                     | I'm a teapot
 |  419   | HTTP_CODE_419 | INSUFFICIENT_SPACE_ON_RESOURCE  | Insufficient Space on Resource
 |  420   | HTTP_CODE_420 | METHOD_FAILURE                  | Method Failure
 |  421   | HTTP_CODE_421 | MISDIRECTED_REQUEST             | Misdirected Request
-|  422   | HTTP_CODE_422 | UNPROCESSABLE_ENTITY            | Unprocessable Entity
+|  422   | HTTP_CODE_422 | UNPROCESSABLE_CONTENT           | Unprocessable Content
 |  423   | HTTP_CODE_423 | LOCKED                          | Locked
 |  424   | HTTP_CODE_424 | FAILED_DEPENDENCY               | Failed Dependency
 |  425   | HTTP_CODE_425 | TOO_EARLY                       | Too Early
