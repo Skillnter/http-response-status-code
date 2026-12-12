@@ -1,0 +1,6 @@
+dist/
+coverage/
+node_modules/
+*.tgz
+package-lock.json
+tsconfig.tsbuildinfo

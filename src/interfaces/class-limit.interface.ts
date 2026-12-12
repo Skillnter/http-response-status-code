@@ -34,8 +34,4 @@ export interface IClassType {
  * @typedef {"Informational" | "Success" | "Redirectional" | "ClientError" | "ServerError"} HttpStatusClass
  */
 export type HttpStatusClass =
-  | "Informational"
-  | "Success"
-  | "Redirectional"
-  | "ClientError"
-  | "ServerError";
+  "Informational" | "Success" | "Redirectional" | "ClientError" | "ServerError";

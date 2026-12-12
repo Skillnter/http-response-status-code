@@ -2,6 +2,7 @@
 
 All HTTP Status Codes from [Wikipedia - List of HTTP status codes](https://en.wikipedia.org/wiki/List_of_HTTP_status_codes)
 <!-- Package, Size & License -->
+
 [![npm version](https://img.shields.io/npm/v/http-response-status-code?color=brightgreen)](https://www.npmjs.com/package/http-response-status-code)
 ![npm](https://img.shields.io/npm/dy/http-response-status-code)
 [![Bundle Size](https://img.shields.io/bundlejs/size/http-response-status-code)](https://bundlejs.com/?q=http-response-status-code)
@@ -14,7 +15,9 @@ All HTTP Status Codes from [Wikipedia - List of HTTP status codes](https://en.wi
 [![Known Vulnerabilities](https://snyk.io/test/npm/http-response-status-code/badge.svg)](https://snyk.io/test/npm/http-response-status-code)
 [![GitHub Issues](https://img.shields.io/github/issues/Skillnter/http-response-status-code)](https://github.com/Skillnter/http-response-status-code/issues)<!-- CI, Quality & Security -->
 ---
+
 <!-- Runtimes & Compatibility -->
+
 ![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
 ![Bun](https://img.shields.io/badge/Bun-000000?logo=bun&logoColor=white)
 ![Deno](https://img.shields.io/badge/Deno-000000?logo=deno&logoColor=white)
@@ -83,13 +86,13 @@ npm install http-response-status-code
 ## Usage ([Example][runkit])
 
 ```javascript
-var STATUS_CODES = require('http-response-status-code');
+var STATUS_CODES = require("http-response-status-code");
 // OR
-import STATUS_CODES from 'http-response-status-code'; // since 2.0.0
+import STATUS_CODES from "http-response-status-code"; // since 2.0.0
 // OR
-import * as STATUS_CODES from 'http-response-status-code';
+import * as STATUS_CODES from "http-response-status-code";
 // OR
-import { OK, getStatusName, CODES } from 'http-response-status-code';
+import { OK, getStatusName, CODES } from "http-response-status-code";
 
 console.log(STATUS_CODES.getStatusName(STATUS_CODES.OK));
 // OK
@@ -100,7 +103,9 @@ console.log(getStatusName(OK));
 console.log(OK);
 // 200
 
-console.log(STATUS_CODES.getStatusDescription(STATUS_CODES.INTERNAL_SERVER_ERROR));
+console.log(
+  STATUS_CODES.getStatusDescription(STATUS_CODES.INTERNAL_SERVER_ERROR),
+);
 // Internal Server Error
 
 console.log(STATUS_CODES.getStatusCode("IM_A_TEAPOT"));
@@ -109,18 +114,25 @@ console.log(STATUS_CODES.getStatusCode("IM_A_TEAPOT"));
 console.log(STATUS_CODES.CODES.HTTP_CODE_200);
 // 200
 
-res.status(STATUS_CODES.INTERNAL_SERVER_ERROR).end()
+res.status(STATUS_CODES.INTERNAL_SERVER_ERROR).end();
 // OR
-res.status(STATUS_CODES.CODES.HTTP_CODE_500).end()
+res.status(STATUS_CODES.CODES.HTTP_CODE_500).end();
 
-
-res.status(STATUS_CODES.BAD_REQUEST).send(STATUS_CODES.getStatusDescription(STATUS_CODES.BAD_REQUEST));
+res
+  .status(STATUS_CODES.BAD_REQUEST)
+  .send(STATUS_CODES.getStatusDescription(STATUS_CODES.BAD_REQUEST));
 // OR
-res.status(STATUS_CODES.CODES.HTTP_CODE_400).send(STATUS_CODES.getStatusDescription(STATUS_CODES.CODES.HTTP_CODE_400));
+res
+  .status(STATUS_CODES.CODES.HTTP_CODE_400)
+  .send(STATUS_CODES.getStatusDescription(STATUS_CODES.CODES.HTTP_CODE_400));
 
-res.status(STATUS_CODES.getStatusCode("NOT_FOUND")).sendFile('/absolute/path/to/404.png');
+res
+  .status(STATUS_CODES.getStatusCode("NOT_FOUND"))
+  .sendFile("/absolute/path/to/404.png");
 // OR
-res.status(STATUS_CODES.CODES.HTTP_CODE_404).sendFile('/absolute/path/to/404.png');
+res
+  .status(STATUS_CODES.CODES.HTTP_CODE_404)
+  .sendFile("/absolute/path/to/404.png");
 
 console.log(STATUS_CODES.toResponseInit(STATUS_CODES.OK));
 // { status: 200, statusText: "OK" }
@@ -139,7 +151,7 @@ Easily integrate `http-response-status-code` across modern web runtimes and back
 import { OK, NOT_FOUND, toResponseInit } from "http-response-status-code";
 
 export async function GET() {
-    return Response.json({ message: "Hello World" }, toResponseInit(OK));
+  return Response.json({ message: "Hello World" }, toResponseInit(OK));
 }
 ```
 
@@ -152,23 +164,26 @@ import { OK, toResponseInit } from "http-response-status-code";
 const app = new Hono();
 
 app.get("/", (c) => {
-    return c.newResponse("All good", toResponseInit(OK));
+  return c.newResponse("All good", toResponseInit(OK));
 });
 ```
 
 ### Express / Fastify
 
 ```javascript
-const { BAD_REQUEST, getStatusDescription } = require("http-response-status-code");
+const {
+  BAD_REQUEST,
+  getStatusDescription,
+} = require("http-response-status-code");
 
 app.get("/api", (req, res) => {
-    res.status(BAD_REQUEST).send(getStatusDescription(BAD_REQUEST));
+  res.status(BAD_REQUEST).send(getStatusDescription(BAD_REQUEST));
 });
 ```
 
 ### Going further: structured error responses
 
-Status codes tell clients *what* went wrong; a consistent error body tells them *why*. If you're hand-writing `res.status(400).json({ ... })` in every route, [`http-error-kit`](https://www.npmjs.com/package/http-error-kit) builds on this package to give you typed, throwable errors (`throw new NotFoundError(...)`) and [RFC 9457 Problem Details](https://www.rfc-editor.org/rfc/rfc9457) responses, with ready-made middleware for Express, Fastify, NestJS, Hono, Koa, Next.js and more under [`@wthek/*`](https://www.npmjs.com/org/wthek).
+Status codes tell clients _what_ went wrong; a consistent error body tells them _why_. If you're hand-writing `res.status(400).json({ ... })` in every route, [`http-error-kit`](https://www.npmjs.com/package/http-error-kit) builds on this package to give you typed, throwable errors (`throw new NotFoundError(...)`) and [RFC 9457 Problem Details](https://www.rfc-editor.org/rfc/rfc9457) responses, with ready-made middleware for Express, Fastify, NestJS, Hono, Koa, Next.js and more under [`@wthek/*`](https://www.npmjs.com/org/wthek).
 
 ## AI Agent Integration
 
@@ -176,6 +191,7 @@ When building with AI coding assistants (Claude Code, Cursor, GitHub Copilot, An
 
 ```markdown
 ### HTTP Status Code Rule
+
 - Always import named status code constants from `http-response-status-code` instead of hardcoding numeric literals (e.g., `import { OK, NOT_FOUND, BAD_REQUEST } from "http-response-status-code"`).
 - For Fetch API, Next.js App Router, Hono, or Cloudflare Workers responses, use `toResponseInit(STATUS_CODE, { headers })`.
 - Use category validators (`isClientError(code)`, `isServerError(code)`) rather than manual numeric range checks.
@@ -203,7 +219,7 @@ Returns the HTTP status code from status code name.
 ### Example ([Stackblitz][getStatusCode])
 
 ```javascript
-var STATUS_CODES = require('http-response-status-code');
+var STATUS_CODES = require("http-response-status-code");
 console.log(STATUS_CODES.getStatusCode("IM_A_TEAPOT")); // 418
 ```
 
@@ -223,7 +239,7 @@ Returns the HTTP status code name from status code (e.g., `418`).
 ### Example ([Stackblitz][getStatusName])
 
 ```javascript
-var STATUS_CODES = require('http-response-status-code');
+var STATUS_CODES = require("http-response-status-code");
 console.log(STATUS_CODES.getStatusName(418)); // "IM_A_TEAPOT"
 ```
 
@@ -243,7 +259,7 @@ Returns the status description from HTTP status code (e.g., `418`).
 ### Example ([Stackblitz][getStatusDescription])
 
 ```javascript
-var STATUS_CODES = require('http-response-status-code');
+var STATUS_CODES = require("http-response-status-code");
 console.log(STATUS_CODES.getStatusDescription(500)); // "Internal Server Error"
 ```
 
@@ -263,7 +279,7 @@ Determines whether the specified status code represents an informational status.
 ### Example ([Stackblitz][isInformational])
 
 ```javascript
-var STATUS_CODES = require('http-response-status-code');
+var STATUS_CODES = require("http-response-status-code");
 console.log(STATUS_CODES.isInformational(100)); // True
 console.log(STATUS_CODES.isInformational(200)); // False
 ```
@@ -279,7 +295,7 @@ Provides a list of all the informational HTTP status codes.
 ### Example ([Stackblitz][getInformationalCodes])
 
 ```javascript
-var STATUS_CODES = require('http-response-status-code');
+var STATUS_CODES = require("http-response-status-code");
 console.log(STATUS_CODES.getInformationalCodes()); // [100, 101, ...]
 ```
 
@@ -299,7 +315,7 @@ Determines whether the specified status code represents a success status.
 ### Example ([Stackblitz][isSuccess])
 
 ```javascript
-var STATUS_CODES = require('http-response-status-code');
+var STATUS_CODES = require("http-response-status-code");
 console.log(STATUS_CODES.isSuccess(200)); // True
 console.log(STATUS_CODES.isSuccess(100)); // False
 ```
@@ -315,7 +331,7 @@ Provides a list of all the success HTTP status codes.
 ### Example ([Stackblitz][getSuccessCodes])
 
 ```javascript
-var STATUS_CODES = require('http-response-status-code');
+var STATUS_CODES = require("http-response-status-code");
 console.log(STATUS_CODES.getSuccessCodes()); // [200, 201, ...]
 ```
 
@@ -335,7 +351,7 @@ Determines whether the specified status code represents a redirection status.
 ### Example ([Stackblitz][isRedirectional])
 
 ```javascript
-var STATUS_CODES = require('http-response-status-code');
+var STATUS_CODES = require("http-response-status-code");
 console.log(STATUS_CODES.isRedirectional(300)); // True
 console.log(STATUS_CODES.isRedirectional(100)); // False
 ```
@@ -351,7 +367,7 @@ Provides a list of all the redirection HTTP status codes.
 ### Example ([Stackblitz][getRedirectionalCodes])
 
 ```javascript
-var STATUS_CODES = require('http-response-status-code');
+var STATUS_CODES = require("http-response-status-code");
 console.log(STATUS_CODES.getRedirectionalCodes()); // [300, 301, ...]
 ```
 
@@ -371,7 +387,7 @@ Determines whether the specified status code represents a client side error stat
 ### Example ([Stackblitz][isClientError])
 
 ```javascript
-var STATUS_CODES = require('http-response-status-code');
+var STATUS_CODES = require("http-response-status-code");
 console.log(STATUS_CODES.isClientError(400)); // True
 console.log(STATUS_CODES.isClientError(100)); // False
 ```
@@ -387,7 +403,7 @@ Provides a list of all the client side error HTTP status codes.
 ### Example ([Stackblitz][getClientErrorCodes])
 
 ```javascript
-var STATUS_CODES = require('http-response-status-code');
+var STATUS_CODES = require("http-response-status-code");
 console.log(STATUS_CODES.getClientErrorCodes()); // [400, 401, ...]
 ```
 
@@ -407,7 +423,7 @@ Determines whether the specified status code represents a server side error stat
 ### Example ([Stackblitz][isServerError])
 
 ```javascript
-var STATUS_CODES = require('http-response-status-code');
+var STATUS_CODES = require("http-response-status-code");
 console.log(STATUS_CODES.isServerError(500)); // True
 console.log(STATUS_CODES.isServerError(100)); // False
 ```
@@ -423,7 +439,7 @@ Provides a list of all the server side error HTTP status codes.
 ### Example ([Stackblitz][getServerErrorCodes])
 
 ```javascript
-var STATUS_CODES = require('http-response-status-code');
+var STATUS_CODES = require("http-response-status-code");
 console.log(STATUS_CODES.getServerErrorCodes()); // [500, 501, ...]
 ```
 
@@ -445,7 +461,7 @@ To accept only codes in the [IANA HTTP Status Code Registry](https://www.iana.or
 ### Example ([Stackblitz][isValidStatusCode])
 
 ```javascript
-var STATUS_CODES = require('http-response-status-code');
+var STATUS_CODES = require("http-response-status-code");
 console.log(STATUS_CODES.isValidStatusCode(500)); // True
 console.log(STATUS_CODES.isValidStatusCode(999)); // False
 console.log(STATUS_CODES.isValidStatusCode(419)); // True (known, unofficial)
@@ -472,11 +488,15 @@ Returns an object compatible with the Fetch API `ResponseInit` (`{ status: numbe
 ### Example ([Stackblitz][toResponseInit])
 
 ```javascript
-var STATUS_CODES = require('http-response-status-code');
+var STATUS_CODES = require("http-response-status-code");
 console.log(STATUS_CODES.toResponseInit(STATUS_CODES.OK));
 // { status: 200, statusText: "OK" }
 
-console.log(STATUS_CODES.toResponseInit(STATUS_CODES.NOT_FOUND, { headers: { "Content-Type": "application/json" } }));
+console.log(
+  STATUS_CODES.toResponseInit(STATUS_CODES.NOT_FOUND, {
+    headers: { "Content-Type": "application/json" },
+  }),
+);
 // { headers: { "Content-Type": "application/json" }, status: 404, statusText: "Not Found" }
 ```
 
@@ -495,7 +515,7 @@ Returns the class (category) of an HTTP status code. Codes are classified by ran
 ### Example
 
 ```javascript
-var STATUS_CODES = require('http-response-status-code');
+var STATUS_CODES = require("http-response-status-code");
 console.log(STATUS_CODES.getStatusClass(404)); // "ClientError"
 console.log(STATUS_CODES.getStatusClass(299)); // "Success"
 console.log(STATUS_CODES.getStatusClass(999)); // undefined
@@ -516,7 +536,7 @@ Determines whether the specified status code represents an error (4xx or 5xx). N
 ### Example
 
 ```javascript
-var STATUS_CODES = require('http-response-status-code');
+var STATUS_CODES = require("http-response-status-code");
 console.log(STATUS_CODES.isError(404)); // True
 console.log(STATUS_CODES.isError(503)); // True
 console.log(STATUS_CODES.isError(200)); // False
@@ -538,7 +558,7 @@ Returns the URL of the specification that defines the status code, as listed in 
 ### Example
 
 ```javascript
-var STATUS_CODES = require('http-response-status-code');
+var STATUS_CODES = require("http-response-status-code");
 console.log(STATUS_CODES.getStatusReferenceUrl(404)); // "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.5"
 console.log(STATUS_CODES.getStatusReferenceUrl(429)); // "https://www.rfc-editor.org/rfc/rfc6585.html"
 console.log(STATUS_CODES.getStatusReferenceUrl(999)); // "https://www.iana.org/assignments/http-status-codes/http-status-codes.xhtml"
@@ -550,18 +570,22 @@ console.log(STATUS_CODES.getStatusReferenceUrl(999)); // "https://www.iana.org/a
 
 ### Behaviour changes
 
-| Function | 1.x | 2.0.0 |
-|---|---|---|
-| `isInformational`, `isSuccess`, `isRedirectional`, `isClientError`, `isServerError` | Throws for unknown codes | Returns `false` for anything outside the class, and classifies by range (e.g., `isSuccess(299)` is `true`) |
-| `getStatusCode`, `getStatusName`, `getStatusDescription` | Throws for unknown input | Returns `undefined` |
-| `toResponseInit` | Throws for unknown codes; returned an unusable init for 1xx | Still throws for unknown codes; throws `RangeError` for 1xx |
+| Function                                                                            | 1.x                                                         | 2.0.0                                                                                                      |
+| ----------------------------------------------------------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `isInformational`, `isSuccess`, `isRedirectional`, `isClientError`, `isServerError` | Throws for unknown codes                                    | Returns `false` for anything outside the class, and classifies by range (e.g., `isSuccess(299)` is `true`) |
+| `getStatusCode`, `getStatusName`, `getStatusDescription`                            | Throws for unknown input                                    | Returns `undefined`                                                                                        |
+| `toResponseInit`                                                                    | Throws for unknown codes; returned an unusable init for 1xx | Still throws for unknown codes; throws `RangeError` for 1xx                                                |
 
 Replace `try`/`catch` with `??`:
 
 ```javascript
 // 1.x
 let name;
-try { name = getStatusName(code); } catch { name = "UNKNOWN"; }
+try {
+  name = getStatusName(code);
+} catch {
+  name = "UNKNOWN";
+}
 
 // 2.0.0
 const name = getStatusName(code) ?? "UNKNOWN";
@@ -571,14 +595,14 @@ In TypeScript, `getStatusCode`, `getStatusName` and `getStatusDescription` now r
 
 ### Renamed constants (RFC 9110)
 
-| Code | 1.x name (deprecated) | 2.0.0 name | 2.0.0 description |
-|---|---|---|---|
-| 203 | `NON_AUTHORITATIVE_INFORMATION` (unchanged) | `NON_AUTHORITATIVE_INFORMATION` | Non-Authoritative Information |
-| 302 | `MOVED_TEMPORARILY` | `FOUND` | Found |
-| 413 | `REQUEST_TOO_LONG` | `CONTENT_TOO_LARGE` | Content Too Large |
-| 414 | `REQUEST_URI_TOO_LONG` | `URI_TOO_LONG` | URI Too Long |
-| 416 | `REQUESTED_RANGE_NOT_SATISFIABLE` | `RANGE_NOT_SATISFIABLE` | Range Not Satisfiable |
-| 422 | `UNPROCESSABLE_ENTITY` | `UNPROCESSABLE_CONTENT` | Unprocessable Content |
+| Code | 1.x name (deprecated)                       | 2.0.0 name                      | 2.0.0 description             |
+| ---- | ------------------------------------------- | ------------------------------- | ----------------------------- |
+| 203  | `NON_AUTHORITATIVE_INFORMATION` (unchanged) | `NON_AUTHORITATIVE_INFORMATION` | Non-Authoritative Information |
+| 302  | `MOVED_TEMPORARILY`                         | `FOUND`                         | Found                         |
+| 413  | `REQUEST_TOO_LONG`                          | `CONTENT_TOO_LARGE`             | Content Too Large             |
+| 414  | `REQUEST_URI_TOO_LONG`                      | `URI_TOO_LONG`                  | URI Too Long                  |
+| 416  | `REQUESTED_RANGE_NOT_SATISFIABLE`           | `RANGE_NOT_SATISFIABLE`         | Range Not Satisfiable         |
+| 422  | `UNPROCESSABLE_ENTITY`                      | `UNPROCESSABLE_CONTENT`         | Unprocessable Content         |
 
 The 1.x names still work: they are exported with the same values and marked `@deprecated`, and `getStatusCode` and `toResponseInit` still accept them. They will be removed in 3.0.0. `getStatusName` returns the new name, and `getStatusDescription` returns the new phrase, so update any code that compares against the old strings.
 
@@ -590,74 +614,74 @@ The 1.x names still work: they are exported with the same values and marked `@de
 
 ## Status Codes
 
-|  Code  |     Enum      | Name                            | Description
-| ------ | ------------- | ------------------------------- | -------------------------------
-|  100   | HTTP_CODE_100 | CONTINUE                        | Continue
-|  101   | HTTP_CODE_101 | SWITCHING_PROTOCOLS             | Switching Protocols
-|  102   | HTTP_CODE_102 | PROCESSING                      | Processing
-|  103   | HTTP_CODE_103 | EARLY_HINTS                     | Early Hints
-|  122   | HTTP_CODE_122 | TOO_LONG                        | Too Long
-|  200   | HTTP_CODE_200 | OK                              | OK
-|  201   | HTTP_CODE_201 | CREATED                         | Created
-|  202   | HTTP_CODE_202 | ACCEPTED                        | Accepted
-|  203   | HTTP_CODE_203 | NON_AUTHORITATIVE_INFORMATION   | Non-Authoritative Information
-|  204   | HTTP_CODE_204 | NO_CONTENT                      | No Content
-|  205   | HTTP_CODE_205 | RESET_CONTENT                   | Reset Content
-|  206   | HTTP_CODE_206 | PARTIAL_CONTENT                 | Partial Content
-|  207   | HTTP_CODE_207 | MULTI_STATUS                    | Multi-Status
-|  208   | HTTP_CODE_208 | ALREADY_REPORTED                | Already Reported
-|  226   | HTTP_CODE_226 | IM_USED                         | IM Used
-|  300   | HTTP_CODE_300 | MULTIPLE_CHOICES                | Multiple Choices
-|  301   | HTTP_CODE_301 | MOVED_PERMANENTLY               | Moved Permanently
-|  302   | HTTP_CODE_302 | FOUND                           | Found
-|  303   | HTTP_CODE_303 | SEE_OTHER                       | See Other
-|  304   | HTTP_CODE_304 | NOT_MODIFIED                    | Not Modified
-|  305   | HTTP_CODE_305 | USE_PROXY                       | Use Proxy
-|  306   | HTTP_CODE_306 | SWITCH_PROXY                    | Switch Proxy
-|  307   | HTTP_CODE_307 | TEMPORARY_REDIRECT              | Temporary Redirect
-|  308   | HTTP_CODE_308 | PERMANENT_REDIRECT              | Permanent Redirect
-|  400   | HTTP_CODE_400 | BAD_REQUEST                     | Bad Request
-|  401   | HTTP_CODE_401 | UNAUTHORIZED                    | Unauthorized
-|  402   | HTTP_CODE_402 | PAYMENT_REQUIRED                | Payment Required
-|  403   | HTTP_CODE_403 | FORBIDDEN                       | Forbidden
-|  404   | HTTP_CODE_404 | NOT_FOUND                       | Not Found
-|  405   | HTTP_CODE_405 | METHOD_NOT_ALLOWED              | Method Not Allowed
-|  406   | HTTP_CODE_406 | NOT_ACCEPTABLE                  | Not Acceptable
-|  407   | HTTP_CODE_407 | PROXY_AUTHENTICATION_REQUIRED   | Proxy Authentication Required
-|  408   | HTTP_CODE_408 | REQUEST_TIMEOUT                 | Request Timeout
-|  409   | HTTP_CODE_409 | CONFLICT                        | Conflict
-|  410   | HTTP_CODE_410 | GONE                            | Gone
-|  411   | HTTP_CODE_411 | LENGTH_REQUIRED                 | Length Required
-|  412   | HTTP_CODE_412 | PRECONDITION_FAILED             | Precondition Failed
-|  413   | HTTP_CODE_413 | CONTENT_TOO_LARGE               | Content Too Large
-|  414   | HTTP_CODE_414 | URI_TOO_LONG                    | URI Too Long
-|  415   | HTTP_CODE_415 | UNSUPPORTED_MEDIA_TYPE          | Unsupported Media Type
-|  416   | HTTP_CODE_416 | RANGE_NOT_SATISFIABLE           | Range Not Satisfiable
-|  417   | HTTP_CODE_417 | EXPECTATION_FAILED              | Expectation Failed
-|  418   | HTTP_CODE_418 | IM_A_TEAPOT                     | I'm a teapot
-|  419   | HTTP_CODE_419 | INSUFFICIENT_SPACE_ON_RESOURCE  | Insufficient Space on Resource
-|  420   | HTTP_CODE_420 | METHOD_FAILURE                  | Method Failure
-|  421   | HTTP_CODE_421 | MISDIRECTED_REQUEST             | Misdirected Request
-|  422   | HTTP_CODE_422 | UNPROCESSABLE_CONTENT           | Unprocessable Content
-|  423   | HTTP_CODE_423 | LOCKED                          | Locked
-|  424   | HTTP_CODE_424 | FAILED_DEPENDENCY               | Failed Dependency
-|  425   | HTTP_CODE_425 | TOO_EARLY                       | Too Early
-|  426   | HTTP_CODE_426 | UPGRADE_REQUIRED                | Upgrade Required
-|  428   | HTTP_CODE_428 | PRECONDITION_REQUIRED           | Precondition Required
-|  429   | HTTP_CODE_429 | TOO_MANY_REQUESTS               | Too Many Requests
-|  431   | HTTP_CODE_431 | REQUEST_HEADER_FIELDS_TOO_LARGE | Request Header Fields Too Large
-|  451   | HTTP_CODE_451 | UNAVAILABLE_FOR_LEGAL_REASONS   | Unavailable For Legal Reasons
-|  500   | HTTP_CODE_500 | INTERNAL_SERVER_ERROR           | Internal Server Error
-|  501   | HTTP_CODE_501 | NOT_IMPLEMENTED                 | Not Implemented
-|  502   | HTTP_CODE_502 | BAD_GATEWAY                     | Bad Gateway
-|  503   | HTTP_CODE_503 | SERVICE_UNAVAILABLE             | Service Unavailable
-|  504   | HTTP_CODE_504 | GATEWAY_TIMEOUT                 | Gateway Timeout
-|  505   | HTTP_CODE_505 | HTTP_VERSION_NOT_SUPPORTED      | HTTP Version Not Supported
-|  506   | HTTP_CODE_506 | VARIANT_ALSO_NEGOTIATES         | Variant Also Negotiates
-|  507   | HTTP_CODE_507 | INSUFFICIENT_STORAGE            | Insufficient Storage
-|  508   | HTTP_CODE_508 | LOOP_DETECTED                   | Loop Detected
-|  510   | HTTP_CODE_510 | NOT_EXTENDED                    | Not Extended
-|  511   | HTTP_CODE_511 | NETWORK_AUTHENTICATION_REQUIRED | Network Authentication Required
+| Code | Enum          | Name                            | Description                     |
+| ---- | ------------- | ------------------------------- | ------------------------------- |
+| 100  | HTTP_CODE_100 | CONTINUE                        | Continue                        |
+| 101  | HTTP_CODE_101 | SWITCHING_PROTOCOLS             | Switching Protocols             |
+| 102  | HTTP_CODE_102 | PROCESSING                      | Processing                      |
+| 103  | HTTP_CODE_103 | EARLY_HINTS                     | Early Hints                     |
+| 122  | HTTP_CODE_122 | TOO_LONG                        | Too Long                        |
+| 200  | HTTP_CODE_200 | OK                              | OK                              |
+| 201  | HTTP_CODE_201 | CREATED                         | Created                         |
+| 202  | HTTP_CODE_202 | ACCEPTED                        | Accepted                        |
+| 203  | HTTP_CODE_203 | NON_AUTHORITATIVE_INFORMATION   | Non-Authoritative Information   |
+| 204  | HTTP_CODE_204 | NO_CONTENT                      | No Content                      |
+| 205  | HTTP_CODE_205 | RESET_CONTENT                   | Reset Content                   |
+| 206  | HTTP_CODE_206 | PARTIAL_CONTENT                 | Partial Content                 |
+| 207  | HTTP_CODE_207 | MULTI_STATUS                    | Multi-Status                    |
+| 208  | HTTP_CODE_208 | ALREADY_REPORTED                | Already Reported                |
+| 226  | HTTP_CODE_226 | IM_USED                         | IM Used                         |
+| 300  | HTTP_CODE_300 | MULTIPLE_CHOICES                | Multiple Choices                |
+| 301  | HTTP_CODE_301 | MOVED_PERMANENTLY               | Moved Permanently               |
+| 302  | HTTP_CODE_302 | FOUND                           | Found                           |
+| 303  | HTTP_CODE_303 | SEE_OTHER                       | See Other                       |
+| 304  | HTTP_CODE_304 | NOT_MODIFIED                    | Not Modified                    |
+| 305  | HTTP_CODE_305 | USE_PROXY                       | Use Proxy                       |
+| 306  | HTTP_CODE_306 | SWITCH_PROXY                    | Switch Proxy                    |
+| 307  | HTTP_CODE_307 | TEMPORARY_REDIRECT              | Temporary Redirect              |
+| 308  | HTTP_CODE_308 | PERMANENT_REDIRECT              | Permanent Redirect              |
+| 400  | HTTP_CODE_400 | BAD_REQUEST                     | Bad Request                     |
+| 401  | HTTP_CODE_401 | UNAUTHORIZED                    | Unauthorized                    |
+| 402  | HTTP_CODE_402 | PAYMENT_REQUIRED                | Payment Required                |
+| 403  | HTTP_CODE_403 | FORBIDDEN                       | Forbidden                       |
+| 404  | HTTP_CODE_404 | NOT_FOUND                       | Not Found                       |
+| 405  | HTTP_CODE_405 | METHOD_NOT_ALLOWED              | Method Not Allowed              |
+| 406  | HTTP_CODE_406 | NOT_ACCEPTABLE                  | Not Acceptable                  |
+| 407  | HTTP_CODE_407 | PROXY_AUTHENTICATION_REQUIRED   | Proxy Authentication Required   |
+| 408  | HTTP_CODE_408 | REQUEST_TIMEOUT                 | Request Timeout                 |
+| 409  | HTTP_CODE_409 | CONFLICT                        | Conflict                        |
+| 410  | HTTP_CODE_410 | GONE                            | Gone                            |
+| 411  | HTTP_CODE_411 | LENGTH_REQUIRED                 | Length Required                 |
+| 412  | HTTP_CODE_412 | PRECONDITION_FAILED             | Precondition Failed             |
+| 413  | HTTP_CODE_413 | CONTENT_TOO_LARGE               | Content Too Large               |
+| 414  | HTTP_CODE_414 | URI_TOO_LONG                    | URI Too Long                    |
+| 415  | HTTP_CODE_415 | UNSUPPORTED_MEDIA_TYPE          | Unsupported Media Type          |
+| 416  | HTTP_CODE_416 | RANGE_NOT_SATISFIABLE           | Range Not Satisfiable           |
+| 417  | HTTP_CODE_417 | EXPECTATION_FAILED              | Expectation Failed              |
+| 418  | HTTP_CODE_418 | IM_A_TEAPOT                     | I'm a teapot                    |
+| 419  | HTTP_CODE_419 | INSUFFICIENT_SPACE_ON_RESOURCE  | Insufficient Space on Resource  |
+| 420  | HTTP_CODE_420 | METHOD_FAILURE                  | Method Failure                  |
+| 421  | HTTP_CODE_421 | MISDIRECTED_REQUEST             | Misdirected Request             |
+| 422  | HTTP_CODE_422 | UNPROCESSABLE_CONTENT           | Unprocessable Content           |
+| 423  | HTTP_CODE_423 | LOCKED                          | Locked                          |
+| 424  | HTTP_CODE_424 | FAILED_DEPENDENCY               | Failed Dependency               |
+| 425  | HTTP_CODE_425 | TOO_EARLY                       | Too Early                       |
+| 426  | HTTP_CODE_426 | UPGRADE_REQUIRED                | Upgrade Required                |
+| 428  | HTTP_CODE_428 | PRECONDITION_REQUIRED           | Precondition Required           |
+| 429  | HTTP_CODE_429 | TOO_MANY_REQUESTS               | Too Many Requests               |
+| 431  | HTTP_CODE_431 | REQUEST_HEADER_FIELDS_TOO_LARGE | Request Header Fields Too Large |
+| 451  | HTTP_CODE_451 | UNAVAILABLE_FOR_LEGAL_REASONS   | Unavailable For Legal Reasons   |
+| 500  | HTTP_CODE_500 | INTERNAL_SERVER_ERROR           | Internal Server Error           |
+| 501  | HTTP_CODE_501 | NOT_IMPLEMENTED                 | Not Implemented                 |
+| 502  | HTTP_CODE_502 | BAD_GATEWAY                     | Bad Gateway                     |
+| 503  | HTTP_CODE_503 | SERVICE_UNAVAILABLE             | Service Unavailable             |
+| 504  | HTTP_CODE_504 | GATEWAY_TIMEOUT                 | Gateway Timeout                 |
+| 505  | HTTP_CODE_505 | HTTP_VERSION_NOT_SUPPORTED      | HTTP Version Not Supported      |
+| 506  | HTTP_CODE_506 | VARIANT_ALSO_NEGOTIATES         | Variant Also Negotiates         |
+| 507  | HTTP_CODE_507 | INSUFFICIENT_STORAGE            | Insufficient Storage            |
+| 508  | HTTP_CODE_508 | LOOP_DETECTED                   | Loop Detected                   |
+| 510  | HTTP_CODE_510 | NOT_EXTENDED                    | Not Extended                    |
+| 511  | HTTP_CODE_511 | NETWORK_AUTHENTICATION_REQUIRED | Network Authentication Required |
 
 ## People
 
