@@ -163,8 +163,10 @@ import { OK, toResponseInit } from "http-response-status-code";
 
 const app = new Hono();
 
-app.get("/", (c) => {
-  return c.newResponse("All good", toResponseInit(OK));
+// Hono handlers can return a standard Response. (c.newResponse() types its
+// status as Hono's own StatusCode union, which a plain number doesn't match.)
+app.get("/", () => {
+  return new Response("All good", toResponseInit(OK));
 });
 ```
 
