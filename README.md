@@ -696,7 +696,7 @@ The original author of the project is [Himanshu Bansal][skillnter]
 ### For companies
 
 - **Sponsor the project:** [GitHub Sponsors](https://github.com/sponsors/Skillnter). Company sponsors get their logo in this README.
-- **Enterprise support:** available as part of the [Tidelift Subscription](https://tidelift.com/subscription/pkg/npm-http-response-status-code?utm_source=npm-http-response-status-code&utm_medium=referral&utm_campaign=enterprise). Tidelift gives you commercial support and maintenance for the open-source dependencies you use, and pays the maintainers of the exact packages you depend on.
+- **Enterprise support:** available as part of the [Tidelift Subscription](https://tidelift.com/funding/github/npm/http-response-status-code). Tidelift gives you commercial support and maintenance for the open-source dependencies you use, and pays the maintainers of the exact packages you depend on.
 
 ### For individuals
 
