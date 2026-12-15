@@ -22,7 +22,7 @@
   "scripts": {
     "test": "jest --config jest.config.ts",
     "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc --build && npm run build:esm",
-    "build:esm": "esbuild src/index.esm.ts --bundle --format=esm --platform=neutral --target=es2018 --outfile=dist/esm/index.js && tsc -p tsconfig.esm.json && node scripts/fix-esm-types.cjs && node -e \"require('fs').writeFileSync('dist/esm/package.json', JSON.stringify({type:'module'},null,2)+'\\n')\"",
+    "build:esm": "esbuild src/index.esm.ts --bundle --format=esm --platform=neutral --target=es2018 --outfile=dist/esm/index.js && tsc -p tsconfig.esm.json && node scripts/fix-esm-types.mjs && node -e \"require('fs').writeFileSync('dist/esm/package.json', JSON.stringify({type:'module'},null,2)+'\\n')\"",
     "coverage": "jest --coverage --config jest.config.ts",
     "lint": "eslint src/",
     "format": "prettier --write .",
