@@ -8,62 +8,74 @@ import {
   STATUS_REGISTRY_URL,
 } from "../../constants";
 import { HttpStatusClass } from "../../interfaces";
+import { normalizeStatusCode } from "../normalize";
 
 /**
- * Returns the HTTP status code from status code name.
+ * Returns the HTTP status code from a status code name. Never throws.
+ * Deprecated pre-2.0.0 names (e.g. `"UNPROCESSABLE_ENTITY"`) still resolve.
  * @name Get Status Code
  * @param {string} name - The name of the status code (e.g., `"IM_A_TEAPOT"`).
- * @returns {number} code -  The code number of the status if code exists.
- * @throws {Error} An error object if something goes wrong, containing details about the issue.
- * In 2.0.0 this will return `undefined` instead of throwing.
+ * @returns {number | undefined} code - The code number of the status, or `undefined` if the name is unknown.
  *
  * @example
  * var STATUS_CODES = require('http-response-status-code');
  * console.log(STATUS_CODES.getStatusCode("IM_A_TEAPOT")); // 418
+ * console.log(STATUS_CODES.getStatusCode("NOT_A_STATUS")); // undefined
  */
-export function getStatusCode(name: string): number {
-  if (Object.prototype.hasOwnProperty.call(HTTP_STATUS_CODES, `${name}`)) {
+export function getStatusCode(name: string): number | undefined {
+  if (
+    typeof name === "string" &&
+    Object.prototype.hasOwnProperty.call(HTTP_STATUS_CODES, name)
+  ) {
     return HTTP_STATUS_CODES[name];
   }
-  throw new Error(`Status code does not exist: ${name}`);
+  return undefined;
 }
 
 /**
- * Returns the HTTP status code name from status code (e.g., `418`).
+ * Returns the HTTP status code name from a status code (e.g., `418`). Never throws.
+ * Always returns the RFC 9110 name (e.g. `"UNPROCESSABLE_CONTENT"` for `422`).
  * @name Get Status Name
  * @param {number} code - The code number of the status (e.g., `418`).
- * @returns {string} name - The name of the status code if name exists.
- * @throws {Error} An error object if something goes wrong, containing details about the issue.
- * In 2.0.0 this will return `undefined` instead of throwing.
+ * @returns {string | undefined} name - The name of the status code, or `undefined` if the code is unknown.
  *
  * @example
  * var STATUS_CODES = require('http-response-status-code');
  * console.log(STATUS_CODES.getStatusName(418)); // "IM_A_TEAPOT"
+ * console.log(STATUS_CODES.getStatusName(999)); // undefined
  */
-export function getStatusName(code: number): string {
-  if (Object.prototype.hasOwnProperty.call(HTTP_STATUS_NAMES, code)) {
-    return HTTP_STATUS_NAMES[code];
+export function getStatusName(code: number): string | undefined {
+  const status = normalizeStatusCode(code);
+  if (
+    status !== undefined &&
+    Object.prototype.hasOwnProperty.call(HTTP_STATUS_NAMES, status)
+  ) {
+    return HTTP_STATUS_NAMES[status];
   }
-  throw new Error(`Status code does not exist: ${code}`);
+  return undefined;
 }
 
 /**
- * Returns the status description from HTTP status code (e.g., 418).
+ * Returns the reason phrase of an HTTP status code (e.g., `"Not Found"` for `404`),
+ * as defined in RFC 9110 for the codes it covers. Never throws.
  * @name Get Status Description
  * @param {number} code - The code number of the status (e.g., `418`).
- * @returns {string} description - The description of the status code if code exists.
- * @throws {Error} An error object if something goes wrong, containing details about the issue.
- * In 2.0.0 this will return `undefined` instead of throwing.
+ * @returns {string | undefined} description - The reason phrase, or `undefined` if the code is unknown.
  *
  * @example
  * var STATUS_CODES = require('http-response-status-code');
  * console.log(STATUS_CODES.getStatusDescription(500)); // "Internal Server Error"
+ * console.log(STATUS_CODES.getStatusDescription(999)); // undefined
  */
-export function getStatusDescription(code: number): string {
-  if (Object.prototype.hasOwnProperty.call(HTTP_STATUS_DESCRIPTION, code)) {
-    return HTTP_STATUS_DESCRIPTION[code];
+export function getStatusDescription(code: number): string | undefined {
+  const status = normalizeStatusCode(code);
+  if (
+    status !== undefined &&
+    Object.prototype.hasOwnProperty.call(HTTP_STATUS_DESCRIPTION, status)
+  ) {
+    return HTTP_STATUS_DESCRIPTION[status];
   }
-  throw new Error(`Status code does not exist: ${code}`);
+  return undefined;
 }
 
 /**
@@ -73,6 +85,7 @@ export function getStatusDescription(code: number): string {
  * @name Get Status Class
  * @param {number} code - The code number of the status (e.g., `404`).
  * @returns {HttpStatusClass | undefined} statusClass - `"Informational"`, `"Success"`, `"Redirectional"`, `"ClientError"` or `"ServerError"`, or `undefined` if the code is not an integer between 100 and 599.
+ * A three-digit string such as `"404"` is treated as the number.
  *
  * @example
  * var STATUS_CODES = require('http-response-status-code');
@@ -81,11 +94,12 @@ export function getStatusDescription(code: number): string {
  * console.log(STATUS_CODES.getStatusClass(999)); // undefined
  */
 export function getStatusClass(code: number): HttpStatusClass | undefined {
-  if (typeof code !== "number" || !Number.isInteger(code)) {
+  const status = normalizeStatusCode(code);
+  if (status === undefined) {
     return undefined;
   }
   for (const type of Object.keys(ClassLimits)) {
-    if (code >= ClassLimits[type].MIN && code <= ClassLimits[type].MAX) {
+    if (status >= ClassLimits[type].MIN && status <= ClassLimits[type].MAX) {
       return type as HttpStatusClass;
     }
   }
@@ -110,11 +124,12 @@ export function getStatusClass(code: number): HttpStatusClass | undefined {
  * // "https://www.rfc-editor.org/rfc/rfc6585.html"
  */
 export function getStatusReferenceUrl(code: number): string {
+  const status = normalizeStatusCode(code);
   if (
-    typeof code === "number" &&
-    Object.prototype.hasOwnProperty.call(STATUS_REFERENCES, code)
+    status !== undefined &&
+    Object.prototype.hasOwnProperty.call(STATUS_REFERENCES, status)
   ) {
-    return `${RFC_EDITOR_BASE_URL}${STATUS_REFERENCES[code]}`;
+    return `${RFC_EDITOR_BASE_URL}${STATUS_REFERENCES[status]}`;
   }
   return STATUS_REGISTRY_URL;
 }

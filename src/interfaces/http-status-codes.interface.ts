@@ -5,10 +5,10 @@
  * @property {string} description - HTTP status code description.
  */
 export interface IHttpStatusMappings {
-    [key: string]: {
-        code: number;
-        description: string;
-    };
+  [key: string]: {
+    code: number;
+    description: string;
+  };
 }
 
 /**
@@ -18,7 +18,7 @@ export interface IHttpStatusMappings {
  * @property {string} name - HTTP status code name.
  */
 export interface IHttpStatusNames {
-    [key: number]: string;
+  [key: number]: string;
 }
 
 /**
@@ -27,7 +27,7 @@ export interface IHttpStatusNames {
  * @property {number} [key] - HTTP status code.
  */
 export interface IHttpStatusCodes {
-    [key: string]: number;
+  [key: string]: number;
 }
 
 /**
@@ -36,7 +36,7 @@ export interface IHttpStatusCodes {
  * @property {string} [code] - HTTP status code description.
  */
 export interface IHttpStatusDescriptions {
-    [key: number]: string;
+  [key: number]: string;
 }
 
 /**
@@ -62,7 +62,7 @@ export type ICodeList = number[];
  * ```
  */
 export interface IResponseInit {
-    status: number;
-    statusText: string;
-    [key: string]: any;
+  status: number;
+  statusText: string;
+  [key: string]: any;
 }

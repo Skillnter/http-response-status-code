@@ -6,10 +6,13 @@ describe("*** Status ***", function () {
       var result = STATUS_CODES.getStatusCode("OK");
       assert.equal(result, 200);
     });
-    it("Should throw error for non valid code", function () {
-      assert.throws(() => {
-        STATUS_CODES.getStatusCode("ASA");
-      }, Error);
+    it("Should return undefined instead of throwing for non valid code", function () {
+      assert.strictEqual(STATUS_CODES.getStatusCode("ASA"), undefined);
+      assert.strictEqual(STATUS_CODES.getStatusCode(null as any), undefined);
+      assert.strictEqual(
+        STATUS_CODES.getStatusCode("toString" as any),
+        undefined,
+      );
     });
   });
   describe("** getStatusName **", function () {
@@ -17,10 +20,13 @@ describe("*** Status ***", function () {
       var result = STATUS_CODES.getStatusName(200);
       assert.equal(result, "OK");
     });
-    it("Should throw error for non valid code", function () {
-      assert.throws(() => {
-        STATUS_CODES.getStatusName(999);
-      }, Error);
+    it("Should return undefined instead of throwing for non valid code", function () {
+      assert.strictEqual(STATUS_CODES.getStatusName(999), undefined);
+      assert.strictEqual(STATUS_CODES.getStatusName(null as any), undefined);
+      assert.strictEqual(
+        STATUS_CODES.getStatusName("toString" as any),
+        undefined,
+      );
     });
   });
   describe("** getStatusDescription **", function () {
@@ -28,10 +34,16 @@ describe("*** Status ***", function () {
       var result = STATUS_CODES.getStatusDescription(200);
       assert.equal(result, "OK");
     });
-    it("Should throw error for non valid code", function () {
-      assert.throws(() => {
-        STATUS_CODES.getStatusDescription(999);
-      }, Error);
+    it("Should return undefined instead of throwing for non valid code", function () {
+      assert.strictEqual(STATUS_CODES.getStatusDescription(999), undefined);
+      assert.strictEqual(
+        STATUS_CODES.getStatusDescription(null as any),
+        undefined,
+      );
+      assert.strictEqual(
+        STATUS_CODES.getStatusDescription("toString" as any),
+        undefined,
+      );
     });
   });
   describe("** getStatusClass **", function () {
@@ -53,7 +65,7 @@ describe("*** Status ***", function () {
       }
     });
     it("Should return undefined instead of throwing for non-number input", function () {
-      assert.strictEqual(STATUS_CODES.getStatusClass("404" as any), undefined);
+      assert.strictEqual(STATUS_CODES.getStatusClass(" 404" as any), undefined);
       assert.strictEqual(STATUS_CODES.getStatusClass(null as any), undefined);
       assert.strictEqual(
         STATUS_CODES.getStatusClass(undefined as any),
@@ -88,7 +100,7 @@ describe("*** Status ***", function () {
         299,
         999,
         NaN,
-        "404" as any,
+        " 404" as any,
         undefined as any,
       ]) {
         assert.strictEqual(STATUS_CODES.getStatusReferenceUrl(code), registry);

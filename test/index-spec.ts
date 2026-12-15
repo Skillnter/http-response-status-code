@@ -1,5 +1,5 @@
 var assert = require("assert");
-import { HTTP_STATUS_CODES } from "../src/constants";
+import { HTTP_STATUS_CODES, DEPRECATED_STATUS_NAMES } from "../src/constants";
 import * as STATUS_CODES from "../src/index";
 describe("status_code", function () {
   it("Should print status code", function () {
@@ -22,7 +22,7 @@ describe("status_code", function () {
     var result = STATUS_CODES.CODES.HTTP_CODE_200;
     assert.equal(result, 200);
   });
-  it("Should throw error when any of the SKIP_LIST element is passed", function () {
+  it("Should return undefined when any of the SKIP_LIST element is passed", function () {
     const SKIP_LIST = [
       "CODES",
       "getStatusCode",
@@ -36,30 +36,20 @@ describe("status_code", function () {
       "isServerError",
     ];
     for (let key of SKIP_LIST) {
-      assert.throws(() => {
-        STATUS_CODES.getStatusCode(key);
-      }, Error);
+      assert.strictEqual(STATUS_CODES.getStatusCode(key), undefined);
     }
   });
-  it("Should throw error when getStatusDescription get wrong code", function () {
-    assert.throws(() => {
-      STATUS_CODES.getStatusDescription(0);
-    }, Error);
+  it("Should return undefined when getStatusDescription get wrong code", function () {
+    assert.strictEqual(STATUS_CODES.getStatusDescription(0), undefined);
   });
-  it("Should throw error when getStatusName get wrong code", function () {
-    assert.throws(() => {
-      STATUS_CODES.getStatusName(0);
-    }, Error);
+  it("Should return undefined when getStatusName get wrong code", function () {
+    assert.strictEqual(STATUS_CODES.getStatusName(0), undefined);
   });
-  it("Should throw error when getStatusCode get wrong name", function () {
-    assert.throws(() => {
-      STATUS_CODES.getStatusCode("NOT OK");
-    }, Error);
+  it("Should return undefined when getStatusCode get wrong name", function () {
+    assert.strictEqual(STATUS_CODES.getStatusCode("NOT OK"), undefined);
   });
-  it("Should throw error when getStatusCode get name as CODES", function () {
-    assert.throws(() => {
-      STATUS_CODES.getStatusCode("CODES");
-    }, Error);
+  it("Should return undefined when getStatusCode get name as CODES", function () {
+    assert.strictEqual(STATUS_CODES.getStatusCode("CODES"), undefined);
   });
   it("Should print true when isInformational get code as 100", function () {
     var result = STATUS_CODES.isInformational(100);
@@ -69,10 +59,8 @@ describe("status_code", function () {
     var result = STATUS_CODES.isInformational(200);
     assert.equal(result, false);
   });
-  it("Should throw error when isInformational get code as 999", function () {
-    assert.throws(() => {
-      STATUS_CODES.isInformational(999);
-    }, Error);
+  it("Should print false when isInformational get code as 999", function () {
+    assert.equal(STATUS_CODES.isInformational(999), false);
   });
   it("Should print true when isSuccess get code as 200", function () {
     var result = STATUS_CODES.isSuccess(200);
@@ -82,10 +70,8 @@ describe("status_code", function () {
     var result = STATUS_CODES.isSuccess(300);
     assert.equal(result, false);
   });
-  it("Should throw error when isSuccess get code as 999", function () {
-    assert.throws(() => {
-      STATUS_CODES.isSuccess(999);
-    }, Error);
+  it("Should print false when isSuccess get code as 999", function () {
+    assert.equal(STATUS_CODES.isSuccess(999), false);
   });
   it("Should print true when isRedirectional get code as 300", function () {
     var result = STATUS_CODES.isRedirectional(300);
@@ -95,10 +81,8 @@ describe("status_code", function () {
     var result = STATUS_CODES.isRedirectional(400);
     assert.equal(result, false);
   });
-  it("Should throw error when isRedirectional get code as 999", function () {
-    assert.throws(() => {
-      STATUS_CODES.isRedirectional(999);
-    }, Error);
+  it("Should print false when isRedirectional get code as 999", function () {
+    assert.equal(STATUS_CODES.isRedirectional(999), false);
   });
   it("Should print true when isClientError get code as 400", function () {
     var result = STATUS_CODES.isClientError(400);
@@ -108,10 +92,8 @@ describe("status_code", function () {
     var result = STATUS_CODES.isClientError(500);
     assert.equal(result, false);
   });
-  it("Should throw error when isClientError get code as 999", function () {
-    assert.throws(() => {
-      STATUS_CODES.isClientError(999);
-    }, Error);
+  it("Should print false when isClientError get code as 999", function () {
+    assert.equal(STATUS_CODES.isClientError(999), false);
   });
   it("Should print true when isServerError get code as 500", function () {
     var result = STATUS_CODES.isServerError(500);
@@ -121,10 +103,8 @@ describe("status_code", function () {
     var result = STATUS_CODES.isServerError(200);
     assert.equal(result, false);
   });
-  it("Should throw error when isServerError get code as 999", function () {
-    assert.throws(() => {
-      STATUS_CODES.isServerError(999);
-    }, Error);
+  it("Should print false when isServerError get code as 999", function () {
+    assert.equal(STATUS_CODES.isServerError(999), false);
   });
   it("Should return informational status list", function () {
     const INFORMATIONAL_CODES = [100, 101, 102, 103, 122];
@@ -204,5 +184,68 @@ describe("status_code", function () {
       true,
     );
     assert.equal(STATUS_CODES.isError(STATUS_CODES.OK), false);
+  });
+  describe("2.0.0 RFC 9110 names", function () {
+    const RENAMES: Array<[string, string, number, string]> = [
+      ["MOVED_TEMPORARILY", "FOUND", 302, "Found"],
+      ["REQUEST_TOO_LONG", "CONTENT_TOO_LARGE", 413, "Content Too Large"],
+      ["REQUEST_URI_TOO_LONG", "URI_TOO_LONG", 414, "URI Too Long"],
+      [
+        "REQUESTED_RANGE_NOT_SATISFIABLE",
+        "RANGE_NOT_SATISFIABLE",
+        416,
+        "Range Not Satisfiable",
+      ],
+      [
+        "UNPROCESSABLE_ENTITY",
+        "UNPROCESSABLE_CONTENT",
+        422,
+        "Unprocessable Content",
+      ],
+    ];
+    it("Should export the RFC 9110 names", function () {
+      for (const [, name, code] of RENAMES) {
+        assert.equal((STATUS_CODES as Record<string, any>)[name], code);
+      }
+    });
+    it("Should keep the 1.x names as deprecated aliases with the same value", function () {
+      for (const [oldName, , code] of RENAMES) {
+        assert.equal((STATUS_CODES as Record<string, any>)[oldName], code);
+      }
+    });
+    it("Should return the RFC 9110 name and phrase", function () {
+      for (const [, name, code, phrase] of RENAMES) {
+        assert.equal(STATUS_CODES.getStatusName(code), name);
+        assert.equal(STATUS_CODES.getStatusDescription(code), phrase);
+      }
+      assert.equal(
+        STATUS_CODES.getStatusDescription(203),
+        "Non-Authoritative Information",
+      );
+    });
+    it("Should resolve both old and new names in getStatusCode", function () {
+      for (const [oldName, name, code] of RENAMES) {
+        assert.equal(STATUS_CODES.getStatusCode(name), code);
+        assert.equal(STATUS_CODES.getStatusCode(oldName), code);
+      }
+    });
+    it("Should resolve both old and new names in toResponseInit", function () {
+      for (const [oldName, name, code, phrase] of RENAMES) {
+        assert.deepEqual(STATUS_CODES.toResponseInit(name), {
+          status: code,
+          statusText: phrase,
+        });
+        assert.deepEqual(STATUS_CODES.toResponseInit(oldName), {
+          status: code,
+          statusText: phrase,
+        });
+      }
+    });
+    it("Should list the deprecated names", function () {
+      assert.deepEqual(
+        Object.keys(DEPRECATED_STATUS_NAMES).sort(),
+        RENAMES.map(([oldName]) => oldName).sort(),
+      );
+    });
   });
 });

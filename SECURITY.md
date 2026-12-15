@@ -2,18 +2,14 @@
 
 ## Supported Versions
 
-We actively maintain and provide security updates for the following versions:
+Security fixes are released for the latest major version only.
 
 | Version | Supported          |
 | ------- | ------------------ |
-| 1.7.x   | :white_check_mark: |
-| 1.6.x   | :x:                |
-| 1.5.x   | :x:                |
-| 1.2.x   | :x:                |
-| 1.1.x   | :x:                |
-| 1.0.x   | :x:                |
+| 2.x     | :white_check_mark: |
+| < 2.0   | :x:                |
 
-Older versions are no longer supported and will not receive security updates.
+Versions below 2.0 no longer receive updates, security fixes included. To upgrade, see the breaking changes in this package's [2.0.0 release notes](../../releases).
 
 ## Reporting a Vulnerability
 
@@ -36,8 +32,8 @@ When submitting a vulnerability report through the GitHub Security Advisory, ple
 
 4. **Environment Details:**  
    Information about your environment, such as:
-   - Operating System (e.g., Windows 10, macOS Monterey)
-   - Node.js version
+   - Operating System (e.g., Windows 11, macOS Sequoia)
+   - Runtime and version (Node.js, Bun, Deno or Cloudflare Workers)
    - Package version
 
 5. **Proof of Concept (PoC):**  
@@ -57,7 +53,7 @@ We will review your report promptly and coordinate with you to address the issue
 
 1. We will acknowledge receipt of your report within **72 hours**.
 2. We will investigate, confirm, and develop a fix.
-3. A patch will be released, and the version will be updated accordingly.
+3. A fix will be released in a new version of the supported major line.
 4. Credit will be given to the reporter unless anonymity is requested.
 
 ## Disclosure Policy

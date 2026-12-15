@@ -1,21 +1,22 @@
 import { CODES } from "./codes.constant";
 import { HTTP_STATUS_MAPPINGS } from "./http-status-codes.constant";
 import { ClassLimits, ClassTypes } from "./class-limit.constant";
+import { DEPRECATED_STATUS_NAMES } from "./deprecated-names.constant";
 import {
-    RFC_EDITOR_BASE_URL,
-    STATUS_REFERENCES,
-    STATUS_REGISTRY_URL,
+  RFC_EDITOR_BASE_URL,
+  STATUS_REFERENCES,
+  STATUS_REGISTRY_URL,
 } from "./status-references.constant";
 import {
-    IHttpStatusCodes,
-    IHttpStatusDescriptions,
-    IHttpStatusNames,
+  IHttpStatusCodes,
+  IHttpStatusDescriptions,
+  IHttpStatusNames,
 } from "../interfaces";
 import {
-    listCodes,
-    mapCodesToDescriptions,
-    mapCodesToNames,
-    mapNamesToCodes,
+  listCodes,
+  mapCodesToDescriptions,
+  mapCodesToNames,
+  mapNamesToCodes,
 } from "../utils/mappers/index";
 
 /**
@@ -24,15 +25,26 @@ import {
  * @type {Object<number, string>}
  */
 const HTTP_STATUS_NAMES: IHttpStatusNames =
-    mapCodesToNames(HTTP_STATUS_MAPPINGS);
+  mapCodesToNames(HTTP_STATUS_MAPPINGS);
 
 /**
  * A mapping of HTTP status names to their respective status codes.
+ * Includes the deprecated pre-2.0.0 names (see `DEPRECATED_STATUS_NAMES`), so they
+ * still resolve to the same code.
  * @constant {IHttpStatusCodes} HTTP_STATUS_CODES - A mapping of HTTP status names to their respective status codes.
  * @type {Object<string, number>}
  */
-const HTTP_STATUS_CODES: IHttpStatusCodes =
-    mapNamesToCodes(HTTP_STATUS_MAPPINGS);
+const CURRENT_STATUS_CODES: IHttpStatusCodes =
+  mapNamesToCodes(HTTP_STATUS_MAPPINGS);
+const HTTP_STATUS_CODES: IHttpStatusCodes = Object.freeze(
+  Object.keys(DEPRECATED_STATUS_NAMES).reduce(
+    (codes: IHttpStatusCodes, oldName: string) => {
+      codes[oldName] = CURRENT_STATUS_CODES[DEPRECATED_STATUS_NAMES[oldName]];
+      return codes;
+    },
+    { ...CURRENT_STATUS_CODES },
+  ),
+);
 
 /**
  * A mapping of HTTP status codes to their respective status descriptions.
@@ -40,7 +52,7 @@ const HTTP_STATUS_CODES: IHttpStatusCodes =
  * @type {Object<number, string>}
  */
 const HTTP_STATUS_DESCRIPTION: IHttpStatusDescriptions =
-    mapCodesToDescriptions(HTTP_STATUS_MAPPINGS);
+  mapCodesToDescriptions(HTTP_STATUS_MAPPINGS);
 
 /**
  * A List of all the informational HTTP status codes.
@@ -48,9 +60,9 @@ const HTTP_STATUS_DESCRIPTION: IHttpStatusDescriptions =
  * @type {number[]}
  */
 const INFORMATIONAL_CODES: number[] = listCodes(
-    ClassLimits,
-    CODES,
-    ClassTypes.INFORMATIONAL
+  ClassLimits,
+  CODES,
+  ClassTypes.INFORMATIONAL,
 );
 
 /**
@@ -59,9 +71,9 @@ const INFORMATIONAL_CODES: number[] = listCodes(
  * @type {number[]}
  */
 const SUCCESS_CODES: number[] = listCodes(
-    ClassLimits,
-    CODES,
-    ClassTypes.SUCCESS
+  ClassLimits,
+  CODES,
+  ClassTypes.SUCCESS,
 );
 
 /**
@@ -70,9 +82,9 @@ const SUCCESS_CODES: number[] = listCodes(
  * @type {number[]}
  */
 const REDIRECTION_CODES: number[] = listCodes(
-    ClassLimits,
-    CODES,
-    ClassTypes.REDIRECTION
+  ClassLimits,
+  CODES,
+  ClassTypes.REDIRECTION,
 );
 
 /**
@@ -81,9 +93,9 @@ const REDIRECTION_CODES: number[] = listCodes(
  * @type {number[]}
  */
 const CLIENT_ERROR_CODES: number[] = listCodes(
-    ClassLimits,
-    CODES,
-    ClassTypes.CLIENT_ERROR
+  ClassLimits,
+  CODES,
+  ClassTypes.CLIENT_ERROR,
 );
 
 /**
@@ -92,25 +104,26 @@ const CLIENT_ERROR_CODES: number[] = listCodes(
  * @type {number[]}
  */
 const SERVER_ERROR_CODES: number[] = listCodes(
-    ClassLimits,
-    CODES,
-    ClassTypes.SERVER_ERROR
+  ClassLimits,
+  CODES,
+  ClassTypes.SERVER_ERROR,
 );
 
 export {
-    CODES,
-    HTTP_STATUS_MAPPINGS,
-    HTTP_STATUS_NAMES,
-    HTTP_STATUS_CODES,
-    HTTP_STATUS_DESCRIPTION,
-    ClassLimits,
-    ClassTypes,
-    INFORMATIONAL_CODES,
-    SUCCESS_CODES,
-    REDIRECTION_CODES,
-    CLIENT_ERROR_CODES,
-    SERVER_ERROR_CODES,
-    RFC_EDITOR_BASE_URL,
-    STATUS_REFERENCES,
-    STATUS_REGISTRY_URL,
+  CODES,
+  HTTP_STATUS_MAPPINGS,
+  HTTP_STATUS_NAMES,
+  HTTP_STATUS_CODES,
+  HTTP_STATUS_DESCRIPTION,
+  ClassLimits,
+  ClassTypes,
+  INFORMATIONAL_CODES,
+  SUCCESS_CODES,
+  REDIRECTION_CODES,
+  CLIENT_ERROR_CODES,
+  SERVER_ERROR_CODES,
+  RFC_EDITOR_BASE_URL,
+  STATUS_REFERENCES,
+  STATUS_REGISTRY_URL,
+  DEPRECATED_STATUS_NAMES,
 };

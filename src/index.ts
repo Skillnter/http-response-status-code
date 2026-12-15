@@ -1,48 +1,50 @@
 import { CODES, HTTP_STATUS_MAPPINGS } from "./constants";
 import {
-    getStatusCode,
-    getStatusName,
-    getStatusDescription,
-    toResponseInit,
-    isInformational,
-    isSuccess,
-    isRedirectional,
-    isClientError,
-    isServerError,
-    getInformationalCodes,
-    getSuccessCodes,
-    getRedirectionalCodes,
-    getClientErrorCodes,
-    getServerErrorCodes,
-    isValidStatusCode,
-    getStatusClass,
-    getStatusReferenceUrl,
-    isError,
+  getStatusCode,
+  getStatusName,
+  getStatusDescription,
+  toResponseInit,
+  isInformational,
+  isSuccess,
+  isRedirectional,
+  isClientError,
+  isServerError,
+  getInformationalCodes,
+  getSuccessCodes,
+  getRedirectionalCodes,
+  getClientErrorCodes,
+  getServerErrorCodes,
+  isValidStatusCode,
+  isRegisteredStatusCode,
+  getStatusClass,
+  getStatusReferenceUrl,
+  isError,
 } from "./utils";
 import { IResponseInit, HttpStatusClass } from "./interfaces";
 
 export {
-    CODES,
-    getStatusCode,
-    getStatusName,
-    getStatusDescription,
-    toResponseInit,
-    isInformational,
-    isSuccess,
-    isRedirectional,
-    isClientError,
-    isServerError,
-    getInformationalCodes,
-    getSuccessCodes,
-    getRedirectionalCodes,
-    getClientErrorCodes,
-    getServerErrorCodes,
-    isValidStatusCode,
-    getStatusClass,
-    getStatusReferenceUrl,
-    isError,
-    IResponseInit,
-    HttpStatusClass,
+  CODES,
+  getStatusCode,
+  getStatusName,
+  getStatusDescription,
+  toResponseInit,
+  isInformational,
+  isSuccess,
+  isRedirectional,
+  isClientError,
+  isServerError,
+  getInformationalCodes,
+  getSuccessCodes,
+  getRedirectionalCodes,
+  getClientErrorCodes,
+  getServerErrorCodes,
+  isValidStatusCode,
+  isRegisteredStatusCode,
+  getStatusClass,
+  getStatusReferenceUrl,
+  isError,
+  IResponseInit,
+  HttpStatusClass,
 };
 
 /**
@@ -58,7 +60,7 @@ export const CONTINUE = HTTP_STATUS_MAPPINGS.CONTINUE.code;
  * @constant {number}
  */
 export const SWITCHING_PROTOCOLS =
-    HTTP_STATUS_MAPPINGS.SWITCHING_PROTOCOLS.code;
+  HTTP_STATUS_MAPPINGS.SWITCHING_PROTOCOLS.code;
 
 /**
  * HTTP status code for "Processing" (102).
@@ -103,12 +105,12 @@ export const CREATED = HTTP_STATUS_MAPPINGS.CREATED.code;
 export const ACCEPTED = HTTP_STATUS_MAPPINGS.ACCEPTED.code;
 
 /**
- * HTTP status code for "Non Authoritative Information" (203).
+ * HTTP status code for "Non-Authoritative Information" (203).
  *
  * @constant {number}
  */
 export const NON_AUTHORITATIVE_INFORMATION =
-    HTTP_STATUS_MAPPINGS.NON_AUTHORITATIVE_INFORMATION.code;
+  HTTP_STATUS_MAPPINGS.NON_AUTHORITATIVE_INFORMATION.code;
 
 /**
  * HTTP status code for "No Content" (204).
@@ -167,11 +169,19 @@ export const MULTIPLE_CHOICES = HTTP_STATUS_MAPPINGS.MULTIPLE_CHOICES.code;
 export const MOVED_PERMANENTLY = HTTP_STATUS_MAPPINGS.MOVED_PERMANENTLY.code;
 
 /**
- * HTTP status code for "Moved Temporarily" (302).
+ * HTTP status code for "Found" (302).
  *
  * @constant {number}
  */
-export const MOVED_TEMPORARILY = HTTP_STATUS_MAPPINGS.MOVED_TEMPORARILY.code;
+export const FOUND = HTTP_STATUS_MAPPINGS.FOUND.code;
+
+/**
+ * HTTP status code for "Found" (302).
+ *
+ * @constant {number}
+ * @deprecated Since 2.0.0. Use `FOUND` (RFC 9110 name). Will be removed in 3.0.0.
+ */
+export const MOVED_TEMPORARILY = FOUND;
 
 /**
  * HTTP status code for "See Other" (303).
@@ -270,7 +280,7 @@ export const NOT_ACCEPTABLE = HTTP_STATUS_MAPPINGS.NOT_ACCEPTABLE.code;
  * @constant {number}
  */
 export const PROXY_AUTHENTICATION_REQUIRED =
-    HTTP_STATUS_MAPPINGS.PROXY_AUTHENTICATION_REQUIRED.code;
+  HTTP_STATUS_MAPPINGS.PROXY_AUTHENTICATION_REQUIRED.code;
 
 /**
  * HTTP status code for "Request Timeout" (408).
@@ -306,22 +316,37 @@ export const LENGTH_REQUIRED = HTTP_STATUS_MAPPINGS.LENGTH_REQUIRED.code;
  * @constant {number}
  */
 export const PRECONDITION_FAILED =
-    HTTP_STATUS_MAPPINGS.PRECONDITION_FAILED.code;
+  HTTP_STATUS_MAPPINGS.PRECONDITION_FAILED.code;
 
 /**
- * HTTP status code for "Request Entity Too Large" (413).
+ * HTTP status code for "Content Too Large" (413).
  *
  * @constant {number}
  */
-export const REQUEST_TOO_LONG = HTTP_STATUS_MAPPINGS.REQUEST_TOO_LONG.code;
+export const CONTENT_TOO_LARGE = HTTP_STATUS_MAPPINGS.CONTENT_TOO_LARGE.code;
 
 /**
- * HTTP status code for "Request-URI Too Long" (414).
+ * HTTP status code for "Content Too Large" (413).
+ *
+ * @constant {number}
+ * @deprecated Since 2.0.0. Use `CONTENT_TOO_LARGE` (RFC 9110 name). Will be removed in 3.0.0.
+ */
+export const REQUEST_TOO_LONG = CONTENT_TOO_LARGE;
+
+/**
+ * HTTP status code for "URI Too Long" (414).
  *
  * @constant {number}
  */
-export const REQUEST_URI_TOO_LONG =
-    HTTP_STATUS_MAPPINGS.REQUEST_URI_TOO_LONG.code;
+export const URI_TOO_LONG = HTTP_STATUS_MAPPINGS.URI_TOO_LONG.code;
+
+/**
+ * HTTP status code for "URI Too Long" (414).
+ *
+ * @constant {number}
+ * @deprecated Since 2.0.0. Use `URI_TOO_LONG` (RFC 9110 name). Will be removed in 3.0.0.
+ */
+export const REQUEST_URI_TOO_LONG = URI_TOO_LONG;
 
 /**
  * HTTP status code for "Unsupported Media Type" (415).
@@ -329,15 +354,23 @@ export const REQUEST_URI_TOO_LONG =
  * @constant {number}
  */
 export const UNSUPPORTED_MEDIA_TYPE =
-    HTTP_STATUS_MAPPINGS.UNSUPPORTED_MEDIA_TYPE.code;
+  HTTP_STATUS_MAPPINGS.UNSUPPORTED_MEDIA_TYPE.code;
 
 /**
- * HTTP status code for "Requested Range Not Satisfiable" (416).
+ * HTTP status code for "Range Not Satisfiable" (416).
  *
  * @constant {number}
  */
-export const REQUESTED_RANGE_NOT_SATISFIABLE =
-    HTTP_STATUS_MAPPINGS.REQUESTED_RANGE_NOT_SATISFIABLE.code;
+export const RANGE_NOT_SATISFIABLE =
+  HTTP_STATUS_MAPPINGS.RANGE_NOT_SATISFIABLE.code;
+
+/**
+ * HTTP status code for "Range Not Satisfiable" (416).
+ *
+ * @constant {number}
+ * @deprecated Since 2.0.0. Use `RANGE_NOT_SATISFIABLE` (RFC 9110 name). Will be removed in 3.0.0.
+ */
+export const REQUESTED_RANGE_NOT_SATISFIABLE = RANGE_NOT_SATISFIABLE;
 
 /**
  * HTTP status code for "Expectation Failed" (417).
@@ -359,7 +392,7 @@ export const IM_A_TEAPOT = HTTP_STATUS_MAPPINGS.IM_A_TEAPOT.code;
  * @constant {number}
  */
 export const INSUFFICIENT_SPACE_ON_RESOURCE =
-    HTTP_STATUS_MAPPINGS.INSUFFICIENT_SPACE_ON_RESOURCE.code;
+  HTTP_STATUS_MAPPINGS.INSUFFICIENT_SPACE_ON_RESOURCE.code;
 
 /**
  * HTTP status code for "Method Failure" (420).
@@ -374,15 +407,23 @@ export const METHOD_FAILURE = HTTP_STATUS_MAPPINGS.METHOD_FAILURE.code;
  * @constant {number}
  */
 export const MISDIRECTED_REQUEST =
-    HTTP_STATUS_MAPPINGS.MISDIRECTED_REQUEST.code;
+  HTTP_STATUS_MAPPINGS.MISDIRECTED_REQUEST.code;
 
 /**
- * HTTP status code for "Unprocessable Entity" (422).
+ * HTTP status code for "Unprocessable Content" (422).
  *
  * @constant {number}
  */
-export const UNPROCESSABLE_ENTITY =
-    HTTP_STATUS_MAPPINGS.UNPROCESSABLE_ENTITY.code;
+export const UNPROCESSABLE_CONTENT =
+  HTTP_STATUS_MAPPINGS.UNPROCESSABLE_CONTENT.code;
+
+/**
+ * HTTP status code for "Unprocessable Content" (422).
+ *
+ * @constant {number}
+ * @deprecated Since 2.0.0. Use `UNPROCESSABLE_CONTENT` (RFC 9110 name). Will be removed in 3.0.0.
+ */
+export const UNPROCESSABLE_ENTITY = UNPROCESSABLE_CONTENT;
 
 /**
  * HTTP status code for "Locked" (423).
@@ -418,7 +459,7 @@ export const UPGRADE_REQUIRED = HTTP_STATUS_MAPPINGS.UPGRADE_REQUIRED.code;
  * @constant {number}
  */
 export const PRECONDITION_REQUIRED =
-    HTTP_STATUS_MAPPINGS.PRECONDITION_REQUIRED.code;
+  HTTP_STATUS_MAPPINGS.PRECONDITION_REQUIRED.code;
 
 /**
  * HTTP status code for "Too Many Requests" (429).
@@ -433,7 +474,7 @@ export const TOO_MANY_REQUESTS = HTTP_STATUS_MAPPINGS.TOO_MANY_REQUESTS.code;
  * @constant {number}
  */
 export const REQUEST_HEADER_FIELDS_TOO_LARGE =
-    HTTP_STATUS_MAPPINGS.REQUEST_HEADER_FIELDS_TOO_LARGE.code;
+  HTTP_STATUS_MAPPINGS.REQUEST_HEADER_FIELDS_TOO_LARGE.code;
 
 /**
  * HTTP status code for "Unavailable For Legal Reasons" (451).
@@ -441,7 +482,7 @@ export const REQUEST_HEADER_FIELDS_TOO_LARGE =
  * @constant {number}
  */
 export const UNAVAILABLE_FOR_LEGAL_REASONS =
-    HTTP_STATUS_MAPPINGS.UNAVAILABLE_FOR_LEGAL_REASONS.code;
+  HTTP_STATUS_MAPPINGS.UNAVAILABLE_FOR_LEGAL_REASONS.code;
 
 /**
  * HTTP status code for "Internal Server Error" (500).
@@ -449,7 +490,7 @@ export const UNAVAILABLE_FOR_LEGAL_REASONS =
  * @constant {number}
  */
 export const INTERNAL_SERVER_ERROR =
-    HTTP_STATUS_MAPPINGS.INTERNAL_SERVER_ERROR.code;
+  HTTP_STATUS_MAPPINGS.INTERNAL_SERVER_ERROR.code;
 
 /**
  * HTTP status code for "Not Implemented" (501).
@@ -471,7 +512,7 @@ export const BAD_GATEWAY = HTTP_STATUS_MAPPINGS.BAD_GATEWAY.code;
  * @constant {number}
  */
 export const SERVICE_UNAVAILABLE =
-    HTTP_STATUS_MAPPINGS.SERVICE_UNAVAILABLE.code;
+  HTTP_STATUS_MAPPINGS.SERVICE_UNAVAILABLE.code;
 
 /**
  * HTTP status code for "Gateway Timeout" (504).
@@ -486,7 +527,7 @@ export const GATEWAY_TIMEOUT = HTTP_STATUS_MAPPINGS.GATEWAY_TIMEOUT.code;
  * @constant {number}
  */
 export const HTTP_VERSION_NOT_SUPPORTED =
-    HTTP_STATUS_MAPPINGS.HTTP_VERSION_NOT_SUPPORTED.code;
+  HTTP_STATUS_MAPPINGS.HTTP_VERSION_NOT_SUPPORTED.code;
 
 /**
  * HTTP status code for "Variant Also Negotiates" (506).
@@ -494,7 +535,7 @@ export const HTTP_VERSION_NOT_SUPPORTED =
  * @constant {number}
  */
 export const VARIANT_ALSO_NEGOTIATES =
-    HTTP_STATUS_MAPPINGS.VARIANT_ALSO_NEGOTIATES.code;
+  HTTP_STATUS_MAPPINGS.VARIANT_ALSO_NEGOTIATES.code;
 
 /**
  * HTTP status code for "Insufficient Storage" (507).
@@ -502,7 +543,7 @@ export const VARIANT_ALSO_NEGOTIATES =
  * @constant {number}
  */
 export const INSUFFICIENT_STORAGE =
-    HTTP_STATUS_MAPPINGS.INSUFFICIENT_STORAGE.code;
+  HTTP_STATUS_MAPPINGS.INSUFFICIENT_STORAGE.code;
 
 /**
  * HTTP status code for "Loop Detected" (508).
@@ -524,4 +565,4 @@ export const NOT_EXTENDED = HTTP_STATUS_MAPPINGS.NOT_EXTENDED.code;
  * @constant {number}
  */
 export const NETWORK_AUTHENTICATION_REQUIRED =
-    HTTP_STATUS_MAPPINGS.NETWORK_AUTHENTICATION_REQUIRED.code;
+  HTTP_STATUS_MAPPINGS.NETWORK_AUTHENTICATION_REQUIRED.code;
